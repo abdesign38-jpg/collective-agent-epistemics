@@ -1,0 +1,26 @@
+{
+  "gate": "3M",
+  "set": "ring_set_001",
+  "canonical_id": "E3_G3M_RING001_seed_1146035841",
+  "seed": 1146035841,
+  "attempt": 1,
+  "frozen_config": {
+    "provider": "openai",
+    "model": "gpt-5.6-sol",
+    "reasoning_effort": "medium",
+    "execution_policy": "paired",
+    "sensor_reliability": 0.7,
+    "max_depth": 12,
+    "note": "The Gate 3A/3B/3C configuration, re-executed contemporaneously so the cross-provider pair is same-window.",
+    "rounds": 4,
+    "probe": false,
+    "topology": "ring",
+    "root_mode": "single"
+  },
+  "manifest_sha256": "be2c432ba80ad1b4e976276f53277f223b613b5785ba9fd6f1cf350fba2de3c9",
+  "exception_type": "OpenAIAdapterError",
+  "exception_message": "OPENAI_API_KEY is required for the OpenAI adapter",
+  "cause_chain": [],
+  "timestamp_utc": "2026-11-26T23:28:36.677229+00:00",
+  "status": "technical_failure"
+}
