@@ -13,6 +13,11 @@ on:
   push:
     branches: [main, 'experiment/**']
 
+env:
+  # Keep stdout and stderr in program order in the logs. Without it a piped Python
+  # process flushes its stdout after a traceback, which reorders the step output.
+  PYTHONUNBUFFERED: "1"
+
 jobs:
   gate-3m-integrity:
     runs-on: ubuntu-latest
@@ -73,12 +78,17 @@ jobs:
           set +e
           STATUS=$(python -c "import json; print(json.load(open('experiments/EXP_003/GATE_3M_PLAN_v0.1.json'))['status'])")
           if [ "$STATUS" != "DRAFT" ]; then echo "plan status is $STATUS; the pre-freeze guard check is skipped (a live invocation of a frozen plan is never made from CI)"; exit 0; fi
-          OUT1=$(python -m experiments.EXP_003.gate_orchestrator --plan experiments/EXP_003/GATE_3M_PLAN_v0.1.json --adapter anthropic --live --stage set_001 2>&1 | tail -1)
-          OUT2=$(python -m experiments.EXP_003.gate_orchestrator --plan experiments/EXP_003/GATE_3A_PLAN_v0.1.json --adapter anthropic --live --stage set_001 2>&1 | tail -1)
-          echo "$OUT1"; echo "$OUT2"
+          # The whole output is searched, never only its last line: the orchestrator prints
+          # a banner to stdout before it refuses, and stdout and stderr interleave freely.
+          OUT1=$(python -m experiments.EXP_003.gate_orchestrator --plan experiments/EXP_003/GATE_3M_PLAN_v0.1.json --adapter anthropic --live --stage set_001 2>&1); RC1=$?
+          OUT2=$(python -m experiments.EXP_003.gate_orchestrator --plan experiments/EXP_003/GATE_3A_PLAN_v0.1.json --adapter anthropic --live --stage set_001 2>&1); RC2=$?
+          echo "--- guard 1 (exit $RC1) ---"; echo "$OUT1" | tail -3; echo "--- guard 2 (exit $RC2) ---"; echo "$OUT2" | tail -3
+          test "$RC1" -ne 0 || { echo "guard 1 did not refuse"; exit 1; }
+          test "$RC2" -ne 0 || { echo "guard 2 did not refuse"; exit 1; }
           test ! -e experiments/EXP_003/results/archive/gate_3m || { echo "gate_3m archive directory must not exist"; exit 1; }
-          case "$OUT1" in *"live execution requires frozen anchors"*) ;; *) echo "unexpected guard output 1"; exit 1;; esac
-          case "$OUT2" in *"needs a model-set plan"*) ;; *) echo "unexpected guard output 2"; exit 1;; esac
+          echo "$OUT1" | grep -q "live execution requires frozen anchors" || { echo "unexpected guard output 1"; exit 1; }
+          echo "$OUT2" | grep -q "needs a model-set plan" || { echo "unexpected guard output 2"; exit 1; }
+          echo "both guards refused before any call"
 
       - name: Working tree unchanged by the checks
         run: git status --short && test -z "$(git status --short)"
