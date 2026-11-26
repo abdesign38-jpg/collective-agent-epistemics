@@ -69,6 +69,55 @@ class CorpusAuditTests(unittest.TestCase):
             for forbidden in ("p_a", "confidence", "brier", "answer", "excess", "false_independent", "model_output", "agent_reported"):
                 self.assertNotIn(forbidden, text.replace("plan_freeze", ""), forbidden)
 
+    def test_model_set_audit_reads_the_provider_suffixed_set(self):
+        # A model-set plan archives each live provider set as <set>_<provider>. The audit of one
+        # model set reads that directory and checks it against that provider's frozen entry.
+        # Stub data stands in for the archive; the directory is renamed as the orchestrator
+        # would have named a live set. No outcome is inspected.
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            plan_path = write_test_plan(tmp, worlds=1, optional_arm=False)
+            plan = json.loads(plan_path.read_text())
+            for key in ("provider", "model", "reasoning_effort"):
+                plan["controlled_configuration"][key] = None
+            plan["gate"] = "3M"
+            plan["model_sets"] = {"openai": {"model": "m1", "reasoning_effort": "medium"},
+                                  "anthropic": {"model": "m2", "reasoning_effort": "medium"}}
+            plan_path.write_text(json.dumps(plan))
+            plan = load_plan(plan_path)
+            arms = plan_arms(plan, plan_path)
+            root = tmp / "archive"
+            run_campaign(plan, plan_path, arms, build_provider("deterministic_stub", stub_mode="dedup"),
+                         archive_root=root, live=False, authorize_retry=False, max_worlds=None, include_optional=False)
+            # The stub preflight is audited as before: no suffix, no --model-set.
+            report = audit_stage(plan_path, "set_001", root, preflight=True)
+            self.assertEqual(report["status"], "PASS", report["problems"])
+            self.assertIsNone(report["model_set"])
+            # A live audit of a model-set plan must name the provider.
+            with self.assertRaises(SystemExit):
+                audit_stage(plan_path, "set_001", root, preflight=False)
+            from experiments.EXP_003.gate_orchestrator import GateIntegrityError
+            with self.assertRaises(GateIntegrityError):
+                audit_stage(plan_path, "set_001", root, preflight=True, model_set="deterministic_stub")
+            for set_id in ("bounce_set_001", "solo_control_set_001"):
+                (root / "gate_3m" / set_id).rename(root / "gate_3m" / f"{set_id}_openai")
+            report = audit_stage(plan_path, "set_001", root, preflight=True, model_set="openai")
+            self.assertEqual(report["status"], "PASS", report["problems"])
+            self.assertEqual(report["model_set"], "openai")
+            self.assertEqual(sorted(report["sets"]), ["bounce_set_001_openai", "solo_control_set_001_openai"])
+            self.assertEqual(report["sets"]["bounce_set_001_openai"]["planned_set"], "bounce_set_001")
+            self.assertEqual(report["controlled_configuration"]["model"], "m1")
+            self.assertIn("model set `openai`", render_markdown(report))
+            # The other provider's set does not exist yet: its audit fails on every world.
+            report = audit_stage(plan_path, "set_001", root, preflight=True, model_set="anthropic")
+            self.assertEqual(report["status"], "FAIL")
+            self.assertTrue(any("bounce_set_001_anthropic" in p and "do not match the manifest" in p for p in report["problems"]))
+            # --model-set on a single-provider plan is refused.
+            (tmp / "single").mkdir()
+            plan_3a = write_test_plan(tmp / "single", worlds=1, optional_arm=False)
+            with self.assertRaises(SystemExit):
+                audit_stage(plan_3a, "set_001", root, preflight=True, model_set="openai")
+
     def test_audit_fails_on_tampered_raw_file_and_missing_world(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)

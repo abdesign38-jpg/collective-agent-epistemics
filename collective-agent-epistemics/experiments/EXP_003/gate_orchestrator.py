@@ -113,7 +113,44 @@ def load_plan(path: Path) -> dict[str, Any]:
     for key in ("gate", "anchors", "controlled_configuration", "arms"):
         if key not in plan:
             raise GateIntegrityError(f"plan is missing '{key}'")
+    model_sets = plan.get("model_sets")
+    if model_sets is not None:
+        if not isinstance(model_sets, dict) or not model_sets:
+            raise GateIntegrityError("plan 'model_sets' must be a non-empty mapping provider -> {model, reasoning_effort}")
+        for provider, binding in model_sets.items():
+            missing = [k for k in ("model", "reasoning_effort") if not (isinstance(binding, dict) and binding.get(k))]
+            if missing:
+                raise GateIntegrityError(f"model set {provider!r} is missing {missing}")
+        for key in ("provider", "model", "reasoning_effort"):
+            if plan["controlled_configuration"].get(key):
+                raise GateIntegrityError(
+                    f"a plan with 'model_sets' must leave controlled_configuration.{key} empty; "
+                    "provider, model and effort come from model_sets[provider] only"
+                )
     return plan
+
+
+def resolve_configuration(plan: dict[str, Any], provider: str | None) -> dict[str, Any]:
+    """The controlled configuration for one provider binding.
+
+    A single-provider plan (Gates 3A to 3D) carries provider, model and effort in
+    controlled_configuration and this returns it unchanged. A model-set plan carries the
+    shared configuration there and one {model, reasoning_effort} entry per provider under
+    'model_sets'; the entry for the bound provider is merged in. The command line never
+    supplies a model: it only chooses which frozen entry applies. The stub (provider
+    'local') and --status resolve to the shared configuration.
+    """
+    base = dict(plan["controlled_configuration"])
+    model_sets = plan.get("model_sets")
+    if not model_sets:
+        return base
+    if provider in (None, "local"):
+        return base
+    if provider not in model_sets:
+        raise GateIntegrityError(
+            f"plan declares no model set for provider {provider!r}; declared: {sorted(model_sets)}"
+        )
+    return {**base, "provider": provider, **model_sets[provider]}
 
 
 def plan_arms(plan: dict[str, Any], plan_path: Path) -> list[Arm]:
@@ -267,12 +304,28 @@ def git_last_commit_for(path: Path) -> str | None:
 
 
 def set_directory_name(arm: Arm, plan: dict[str, Any], binding: ProviderBinding) -> str:
-    """A model-layer set executed under another provider is archived as <set>_<provider>."""
-    planned_provider = plan["controlled_configuration"].get("provider", "openai")
+    """A model-layer set executed under another provider is archived as <set>_<provider>.
+
+    In a model-set plan every provider is "another provider": each live set is archived
+    as <set>_<provider> so the paired sets sit side by side and neither is the default.
+    """
     provider = binding.metadata.get("provider")
-    if provider in (None, "local") or provider == planned_provider:
+    if provider in (None, "local"):
+        return arm.set_id
+    if plan.get("model_sets"):
+        return f"{arm.set_id}_{provider}"
+    planned_provider = plan["controlled_configuration"].get("provider", "openai")
+    if provider == planned_provider:
         return arm.set_id
     return f"{arm.set_id}_{provider}"
+
+
+def candidate_set_directories(arm: Arm, plan: dict[str, Any]) -> list[str]:
+    """Every archive directory a set may occupy, for --status without a binding."""
+    model_sets = plan.get("model_sets")
+    if not model_sets:
+        return [arm.set_id]
+    return [f"{arm.set_id}_{provider}" for provider in model_sets]
 
 
 def archive_destination(archive_root: Path, gate_dir: str, set_dir: str, task: WorldTask, attempt: int) -> Path:
@@ -342,7 +395,7 @@ def read_summary_rows(path: Path) -> list[dict[str, str]]:
 
 def validate_execution(experiment, summary_rows: list[dict[str, str]], task: WorldTask, arm: Arm,
                        plan: dict[str, Any], binding: ProviderBinding, live: bool) -> None:
-    config = plan["controlled_configuration"]
+    config = resolve_configuration(plan, binding.metadata.get("provider"))
     meta = experiment.execution_metadata
     checks = [
         (meta.get("actual_model_call_count") == expected_actual_calls(arm),
@@ -360,6 +413,7 @@ def validate_execution(experiment, summary_rows: list[dict[str, str]], task: Wor
     ]
     checks.append((experiment.run_class == run_class_for(plan["gate"], live), f"run_class={experiment.run_class}"))
     if live:
+        checks.append((experiment.adapter_metadata.get("provider") == config.get("provider"), "provider mismatch"))
         checks.append((experiment.adapter_metadata.get("requested_model") == config["model"], "requested_model mismatch"))
         checks.append((experiment.adapter_metadata.get("reasoning_effort") == config["reasoning_effort"], "reasoning_effort mismatch"))
         checks.append((not experiment.adapter_metadata.get("fallbacks", False), "fallbacks must be off"))
@@ -374,12 +428,13 @@ def validate_execution(experiment, summary_rows: list[dict[str, str]], task: Wor
 
 
 def _write_failure_record(dest: Path, task: WorldTask, arm: Arm, plan: dict[str, Any], attempt: int,
-                          manifest_path: Path, exc: Exception) -> None:
+                          manifest_path: Path, exc: Exception, binding: ProviderBinding | None = None) -> None:
     dest.mkdir(parents=True, exist_ok=True)
+    provider = binding.metadata.get("provider") if binding else None
     record = {
         "gate": plan["gate"], "set": arm.set_id, "canonical_id": task.canonical_id, "seed": task.seed,
         "attempt": attempt,
-        "frozen_config": {**plan["controlled_configuration"], "rounds": arm.rounds, "probe": arm.probe,
+        "frozen_config": {**resolve_configuration(plan, provider), "rounds": arm.rounds, "probe": arm.probe,
                           "topology": arm.topology, "root_mode": arm.root_mode},
         "manifest_sha256": sha256_file(manifest_path),
         "exception_type": type(exc).__name__, "exception_message": str(exc),
@@ -443,7 +498,7 @@ def run_and_archive_world(task: WorldTask, arm: Arm, plan: dict[str, Any], bindi
         summary_rows = read_summary_rows(RESULTS / "summary.csv")
         validate_execution(experiment, summary_rows, task, arm, plan, binding, live)
     except Exception as exc:
-        _write_failure_record(dest, task, arm, plan, next_attempt, manifest_path, exc)
+        _write_failure_record(dest, task, arm, plan, next_attempt, manifest_path, exc, binding)
         raise GateIntegrityError(
             f"{task.canonical_id}: technical failure during attempt_{next_attempt:03d} "
             f"({type(exc).__name__}: {exc}); failure preserved, campaign stopped, no auto-retry"
@@ -471,6 +526,7 @@ def run_and_archive_world(task: WorldTask, arm: Arm, plan: dict[str, Any], bindi
         "topology": arm.topology, "root_mode": arm.root_mode, "rounds": arm.rounds, "probe": arm.probe,
         "provider": binding.metadata.get("provider"), "requested_model": binding.metadata.get("requested_model"),
         "reasoning_effort": binding.metadata.get("reasoning_effort"),
+        "model_set": binding.metadata.get("provider") if plan.get("model_sets") else None,
         "run_class": experiment.run_class, "live": live,
         "actual_model_call_count": experiment.execution_metadata["actual_model_call_count"],
         "reused_response_count": experiment.execution_metadata["reused_response_count"],
@@ -499,19 +555,24 @@ def campaign_status(plan: dict[str, Any], arms: list[Arm], binding: ProviderBind
             continue
         manifest = load_manifest(arm.manifest)
         tasks = manifest_tasks(manifest, arm)
-        set_dir = set_directory_name(arm, plan, binding) if binding else arm.set_id
-        counts = {"complete": 0, "failed": 0, "pending": 0}
-        worlds = []
-        for task in tasks:
-            status, latest = world_status(archive_root / gate_dir / set_dir / task.canonical_id, task)
-            counts[status] += 1
-            worlds.append({"order": task.execution_order, "canonical_id": task.canonical_id,
-                           "status": status, "latest_attempt": latest})
-        complete = counts["complete"] == len(tasks)
-        report["sets"][arm.set_id] = {"archive_set": set_dir, "stage": arm.stage, "optional": arm.optional,
-                                      "planned": len(tasks), **counts, "closable": complete, "worlds": worlds}
-        if not arm.optional and not complete:
-            report["all_required_sets_complete"] = False
+        set_dirs = [set_directory_name(arm, plan, binding)] if binding else candidate_set_directories(arm, plan)
+        for set_dir in set_dirs:
+            counts = {"complete": 0, "failed": 0, "pending": 0}
+            worlds = []
+            for task in tasks:
+                status, latest = world_status(archive_root / gate_dir / set_dir / task.canonical_id, task)
+                counts[status] += 1
+                worlds.append({"order": task.execution_order, "canonical_id": task.canonical_id,
+                               "status": status, "latest_attempt": latest})
+            complete = counts["complete"] == len(tasks)
+            # A model-set plan reports one entry per provider set; a single-provider plan keeps
+            # the planned set id as the key, as before.
+            key = set_dir if plan.get("model_sets") else arm.set_id
+            report["sets"][key] = {"archive_set": set_dir, "planned_set": arm.set_id, "stage": arm.stage,
+                                   "optional": arm.optional, "planned": len(tasks), **counts,
+                                   "closable": complete, "worlds": worlds}
+            if not arm.optional and not complete:
+                report["all_required_sets_complete"] = False
     return report
 
 
@@ -595,7 +656,15 @@ def main() -> None:
     args = parser.parse_args()
 
     plan = load_plan(args.plan)
-    config = plan["controlled_configuration"]
+    config = resolve_configuration(plan, None if args.adapter == "deterministic_stub" else args.adapter)
+    if args.adapter != "deterministic_stub" and not plan.get("model_sets") \
+            and args.adapter != plan["controlled_configuration"].get("provider"):
+        # A single-provider plan names one provider and one model; the model would be sent to
+        # the wrong provider. A second provider needs a model-set plan with its own entry.
+        raise SystemExit(
+            f"plan {args.plan.name} is frozen for provider {plan['controlled_configuration'].get('provider')!r}; "
+            f"adapter {args.adapter!r} needs a model-set plan (see GATE_3M_PLAN_v0.1.json). No call made."
+        )
     arms = plan_arms(plan, args.plan)
     if args.stage:
         arms = [a for a in arms if a.stage == args.stage]
@@ -604,7 +673,10 @@ def main() -> None:
 
     if args.status:
         root = args.archive_root or (PREFLIGHT_ROOT if args.preflight else DEFAULT_ARCHIVE_ROOT)
-        report = campaign_status(plan, arms, None, root)
+        # A preflight archive is the stub's; a live archive of a model-set plan holds one
+        # directory per provider, and --status reports each of them.
+        status_binding = build_provider("deterministic_stub", stub_mode=args.stub_mode) if args.preflight else None
+        report = campaign_status(plan, arms, status_binding, root)
         print(json.dumps(report, indent=2))
         return
     if args.arm:
@@ -630,7 +702,8 @@ def main() -> None:
         archive_root = args.archive_root or DEFAULT_ARCHIVE_ROOT
         live = True
 
-    # The plan is the only source of model/effort. Fallbacks are never passed from here.
+    # The plan is the only source of model/effort (for a model-set plan, its entry for the
+    # chosen adapter). Fallbacks are never passed from here.
     binding = build_provider(
         args.adapter, model=config.get("model"), reasoning_effort=config.get("reasoning_effort"),
         probe=True, timeout_seconds=args.timeout, stub_mode=args.stub_mode,

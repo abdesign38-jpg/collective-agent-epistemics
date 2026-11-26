@@ -1,0 +1,121 @@
+{
+  "plan_version": "GATE_3M_PLAN_v0.1",
+  "experiment": "EXP-003",
+  "gate": "3M",
+  "status": "DRAFT",
+  "status_note": "Set to FROZEN only in the commit that fills every anchor below. The orchestrator refuses live execution otherwise.",
+  "anchors": {
+    "gate3a_closure_checkpoint": "1daa069af7000613ba06af35714bc22764c1f409",
+    "gate3c_closure_checkpoint": "4cc8afcb262495e5580fd4b50f847c02d16ac397",
+    "frozen_runtime": "c54563bbb3f17e49c70e8e4f2e3a0369910d3c15",
+    "protocol_tag": "exp-003-protocol-v0.1",
+    "plan_freeze_commit": "",
+    "derivation_anchor": "4cc8afcb262495e5580fd4b50f847c02d16ac397|exp-003-protocol-v0.1|GATE_3M_PLAN_v0.1"
+  },
+  "controlled_configuration": {
+    "provider": null,
+    "model": null,
+    "reasoning_effort": null,
+    "execution_policy": "paired",
+    "sensor_reliability": 0.7,
+    "max_depth": 12,
+    "note": "Provider, model and effort are not shared across this gate: each live set takes them from model_sets[provider]. Everything else (prompts, schema, probe, rounds, reliability, execution policy, seeds, order) is identical across the two model sets."
+  },
+  "model_sets": {
+    "openai": {
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "medium",
+      "note": "The Gate 3A/3B/3C configuration, re-executed contemporaneously so the cross-provider pair is same-window."
+    },
+    "anthropic": {
+      "model": "claude-opus-5-5",
+      "reasoning_effort": "medium",
+      "note": "Second provider. Adaptive thinking; effort 'medium' is the Anthropic label, not calibrated to OpenAI's 'medium'. The ledger records the label; the plan treats effort as provider-nominal."
+    }
+  },
+  "execution_window": {
+    "rule": "Both model sets of an arm execute in the same window: the anthropic set of an arm starts no later than 24 hours after the openai set of that arm closes, and the four arms complete within 7 calendar days. The window boundaries are the earliest and latest archive timestamp_utc across the gate and are recorded in the synthesis.",
+    "order": "For each arm in plan order: openai set to completion, then anthropic set to completion. No arm starts before the previous arm's two sets are both complete.",
+    "smoke_first": "Before freeze, one anthropic smoke run (run class smoke_technical, --smoke --fallbacks, --rounds 1, never archived) verifies plumbing and records the real output-token usage; it is never a scientific set."
+  },
+  "exclusions": {
+    "seeds": [],
+    "note": "No new seeds: every arm inherits the Gate 3A Set 001 ring seeds and execution order verbatim, so each world has an archived Gate 3A execution (the historical twin for the drift gauge)."
+  },
+  "stages": {
+    "set_001": "the four Gate 3A shapes on the Gate 3A Set 001 worlds, executed under two providers in the same window; 1200 calls per model set, 2400 in all"
+  },
+  "arms": [
+    {
+      "stage": "set_001",
+      "set_id": "ring_set_001",
+      "manifest_label": "G3M_RING001",
+      "topology": "ring",
+      "root_mode": "single",
+      "rounds": 4,
+      "probe": false,
+      "worlds": 12,
+      "selection": "inherited",
+      "seeds_from": "3A:ring_control_set_001",
+      "manifest": "GATE_3M_MANIFEST_RING001_v0.1.json",
+      "optional": false,
+      "calls_per_world": 25,
+      "pairs_with": "openai set vs anthropic set by world; openai set is also the drift gauge against 3A:ring_control_set_001"
+    },
+    {
+      "stage": "set_001",
+      "set_id": "solo_set_001",
+      "manifest_label": "G3M_SOLO001",
+      "topology": "solo",
+      "root_mode": "single",
+      "rounds": 12,
+      "probe": false,
+      "worlds": 12,
+      "selection": "inherited",
+      "seeds_from": "3A:ring_control_set_001",
+      "manifest": "GATE_3M_MANIFEST_SOLO001_v0.1.json",
+      "optional": false,
+      "calls_per_world": 25,
+      "pairs_with": "openai set vs anthropic set by world; non-interaction control for both providers"
+    },
+    {
+      "stage": "set_001",
+      "set_id": "dyad_set_001",
+      "manifest_label": "G3M_DYAD001",
+      "topology": "dyad",
+      "root_mode": "single",
+      "rounds": 6,
+      "probe": false,
+      "worlds": 12,
+      "selection": "inherited",
+      "seeds_from": "3A:ring_control_set_001",
+      "manifest": "GATE_3M_MANIFEST_DYAD001_v0.1.json",
+      "optional": false,
+      "calls_per_world": 25,
+      "pairs_with": "openai set vs anthropic set by world"
+    },
+    {
+      "stage": "set_001",
+      "set_id": "bounce_set_001",
+      "manifest_label": "G3M_BOUNCE001",
+      "topology": "bounce",
+      "root_mode": "single",
+      "rounds": 3,
+      "probe": false,
+      "worlds": 12,
+      "selection": "inherited",
+      "seeds_from": "3A:ring_control_set_001",
+      "manifest": "GATE_3M_MANIFEST_BOUNCE001_v0.1.json",
+      "optional": false,
+      "calls_per_world": 25,
+      "pairs_with": "openai set vs anthropic set by world"
+    }
+  ],
+  "historical_baseline": {
+    "experiment": "EXP-003",
+    "gate": "3A",
+    "sets": ["ring_control_set_001", "solo_control_set_001", "dyad_set_001", "bounce_set_001"],
+    "archive": "experiments/EXP_003/results/archive/gate_3a",
+    "note": "Same worlds, same model configuration as the openai model set, executed in October 2026. The openai set against these runs is the drift gauge (Gate 3C rule); the archived runs are never a denominator for the cross-provider comparison."
+  }
+}

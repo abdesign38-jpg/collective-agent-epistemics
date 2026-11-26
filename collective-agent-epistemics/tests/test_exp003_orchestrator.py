@@ -67,6 +67,7 @@ class PlanTests(unittest.TestCase):
             "GATE_3B_PLAN_v0.1.json": {"set_001": 1356, "set_002": 924},
             "GATE_3C_PLAN_v0.1.json": {"set_001": 2796, "set_002": 1596},
             "GATE_3D_PLAN_v0.1.json": {"set_001": 3168},
+            "GATE_3M_PLAN_v0.1.json": {"set_001": 1200},   # per model set; two sets planned
         }
         for name, totals in expected.items():
             plan = load_plan(EXP003 / name)
@@ -271,6 +272,91 @@ class CampaignTests(unittest.TestCase):
         self.assertEqual(set_directory_name(arm, plan, openai), "ring_control_set_001")
         self.assertEqual(set_directory_name(arm, plan, anthropic), "ring_control_set_001_anthropic")
         self.assertEqual(set_directory_name(arm, plan, stub), "ring_control_set_001")
+
+    def test_model_set_plan_resolves_configuration_per_provider(self):
+        from experiments.EXP_003.gate_orchestrator import candidate_set_directories, resolve_configuration
+        path = EXP003 / "GATE_3M_PLAN_v0.1.json"
+        plan = load_plan(path)
+        arms = plan_arms(plan, path)
+        self.assertEqual([a.topology for a in arms], ["ring", "solo", "dyad", "bounce"])
+        self.assertTrue(all(a.probe is False and a.worlds == 12 for a in arms))
+        # The shared configuration carries no model; each provider entry does.
+        self.assertIsNone(plan["controlled_configuration"]["model"])
+        openai_cfg = resolve_configuration(plan, "openai")
+        anthropic_cfg = resolve_configuration(plan, "anthropic")
+        self.assertEqual((openai_cfg["provider"], openai_cfg["model"], openai_cfg["reasoning_effort"]),
+                         ("openai", "gpt-5.6-sol", "medium"))
+        self.assertEqual((anthropic_cfg["provider"], anthropic_cfg["model"], anthropic_cfg["reasoning_effort"]),
+                         ("anthropic", "claude-opus-5-5", "medium"))
+        self.assertEqual(openai_cfg["execution_policy"], anthropic_cfg["execution_policy"])
+        self.assertEqual(openai_cfg["sensor_reliability"], anthropic_cfg["sensor_reliability"])
+        self.assertIsNone(resolve_configuration(plan, None).get("model"))
+        self.assertIsNone(resolve_configuration(plan, "local").get("model"))
+        with self.assertRaises(GateIntegrityError):
+            resolve_configuration(plan, "deterministic_stub")
+        # Every live set is archived beside its twin; the stub keeps the planned id.
+        openai = build_provider("openai", model=openai_cfg["model"], reasoning_effort="medium")
+        anthropic = build_provider("anthropic", model=anthropic_cfg["model"], reasoning_effort="medium")
+        stub = build_provider("deterministic_stub")
+        self.assertEqual(set_directory_name(arms[0], plan, openai), "ring_set_001_openai")
+        self.assertEqual(set_directory_name(arms[0], plan, anthropic), "ring_set_001_anthropic")
+        self.assertEqual(set_directory_name(arms[0], plan, stub), "ring_set_001")
+        self.assertEqual(candidate_set_directories(arms[0], plan), ["ring_set_001_openai", "ring_set_001_anthropic"])
+        # Manifests inherit the Gate 3A Set 001 seeds and order verbatim under the Gate 3M anchor.
+        ring_3a = json.loads((EXP003 / "GATE_3A_MANIFEST_RING001_v0.1.json").read_text())
+        for arm in arms:
+            manifest = json.loads(arm.manifest.read_text())
+            verify_plan_and_manifest(plan, arm, manifest)
+            self.assertEqual(manifest["anchor"], plan["anchors"]["derivation_anchor"])
+            self.assertEqual([w["seed"] for w in manifest["worlds"]], [w["seed"] for w in ring_3a["worlds"]])
+            self.assertEqual([w["execution_order"] for w in manifest["worlds"]],
+                             [w["execution_order"] for w in ring_3a["worlds"]])
+            self.assertEqual(manifest["model_calls_made"], 0)
+
+    def test_model_set_plan_rejects_a_model_in_the_shared_configuration(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            path = write_test_plan(tmp, worlds=1, optional_arm=False)
+            plan = json.loads(path.read_text())
+            plan["model_sets"] = {"openai": {"model": "m1", "reasoning_effort": "medium"}}
+            path.write_text(json.dumps(plan))
+            with self.assertRaises(GateIntegrityError):
+                load_plan(path)   # controlled_configuration still names a model
+            for key in ("provider", "model", "reasoning_effort"):
+                plan["controlled_configuration"][key] = None
+            plan["model_sets"]["anthropic"] = {"model": "m2"}   # effort missing
+            path.write_text(json.dumps(plan))
+            with self.assertRaises(GateIntegrityError):
+                load_plan(path)
+
+    def test_model_set_plan_preflights_and_reports_both_provider_sets(self):
+        from experiments.EXP_003.gate_orchestrator import campaign_status
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            path = write_test_plan(tmp, worlds=1, optional_arm=False)
+            plan = json.loads(path.read_text())
+            for key in ("provider", "model", "reasoning_effort"):
+                plan["controlled_configuration"][key] = None
+            plan["gate"] = "3M"
+            plan["model_sets"] = {"openai": {"model": "m1", "reasoning_effort": "medium"},
+                                  "anthropic": {"model": "m2", "reasoning_effort": "medium"}}
+            path.write_text(json.dumps(plan))
+            plan = load_plan(path)
+            arms = plan_arms(plan, path)
+            root = tmp / "archive"
+            dests = run_campaign(plan, path, arms, self._binding(), archive_root=root, live=False,
+                                 authorize_retry=False, max_worlds=None, include_optional=False)
+            self.assertEqual(len(dests), 2)
+            self.assertTrue((root / "gate_3m" / "bounce_set_001").exists())   # stub: planned id, no suffix
+            meta = json.loads((dests[0] / "archive_metadata.json").read_text())
+            self.assertEqual(meta["run_class"], "gate_3m_preflight")
+            self.assertEqual(meta["model_set"], "local")
+            # Without a binding, --status reports one entry per provider set, both pending.
+            report = campaign_status(plan, arms, None, root)
+            self.assertEqual(sorted(report["sets"]), ["bounce_set_001_anthropic", "bounce_set_001_openai",
+                                                      "solo_control_set_001_anthropic", "solo_control_set_001_openai"])
+            self.assertTrue(all(s["pending"] == 1 for s in report["sets"].values()))
+            self.assertFalse(report["all_required_sets_complete"])
 
     def test_committed_unchanged_check_accepts_relative_and_absolute_paths(self):
         """Regression: a relative plan path must not be re-rooted under its own directory."""

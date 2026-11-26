@@ -26,6 +26,7 @@ from ..gate_orchestrator import (
     PROJECT_ROOT,
     load_plan,
     plan_arms,
+    resolve_configuration,
     run_class_for,
 )
 from ..topology import get_topology
@@ -77,11 +78,21 @@ def git_output(args: list[str], cwd: Path) -> str | None:
         return None
 
 
-def audit_stage(plan_path: Path, stage: str, archive_root: Path, preflight: bool = False) -> dict[str, Any]:
+def audit_stage(plan_path: Path, stage: str, archive_root: Path, preflight: bool = False,
+                model_set: str | None = None) -> dict[str, Any]:
     plan = load_plan(plan_path)
-    cfg = plan["controlled_configuration"]
     gate = plan["gate"]
     gate_dir = archive_root / f"gate_{gate.lower()}"
+    # A model-set plan archives each provider's execution as <set>_<provider>; one audit covers
+    # one provider set and checks it against that provider's frozen model entry. A stub preflight
+    # of such a plan is archived without a suffix and is audited without --model-set.
+    if plan.get("model_sets"):
+        if model_set is None and not preflight:
+            raise SystemExit(f"{plan_path.name} declares model_sets {sorted(plan['model_sets'])}; pass --model-set <provider>")
+    elif model_set is not None:
+        raise SystemExit(f"{plan_path.name} declares no model_sets; --model-set does not apply")
+    cfg = resolve_configuration(plan, model_set)
+    suffix = f"_{model_set}" if model_set else ""
     arms = [a for a in plan_arms(plan, plan_path) if a.stage == stage]
     if not arms:
         raise SystemExit(f"no arms with stage {stage!r} in {plan_path}")
@@ -97,12 +108,12 @@ def audit_stage(plan_path: Path, stage: str, archive_root: Path, preflight: bool
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         manifest_sha = sha256_file(manifest_path)
         expected_ids = {w["canonical_id"]: w for w in manifest["worlds"]}
-        set_dir = gate_dir / arm.set_id
+        set_dir = gate_dir / f"{arm.set_id}{suffix}"
         calls_expected, events_expected = expected_counts(arm.topology, arm.rounds, arm.root_mode)
         worlds: list[dict[str, Any]] = []
         found_ids = {p.name for p in set_dir.iterdir() if p.is_dir()} if set_dir.exists() else set()
         if found_ids != set(expected_ids):
-            problems.append(f"{arm.set_id}: archived worlds {sorted(found_ids ^ set(expected_ids))} do not match the manifest")
+            problems.append(f"{set_dir.name}: archived worlds {sorted(found_ids ^ set(expected_ids))} do not match the manifest")
         set_tokens = 0
         set_calls = 0
         for canonical_id, w in sorted(expected_ids.items(), key=lambda kv: kv[1]["execution_order"]):
@@ -191,7 +202,9 @@ def audit_stage(plan_path: Path, stage: str, archive_root: Path, preflight: bool
                            "complete": [c["attempt"] for c in complete], "raw_file_sha256": complete[0]["raw_file_sha256"] if complete else None})
         total_calls += set_calls
         total_tokens += set_tokens
-        sets[arm.set_id] = {"topology": arm.topology, "root_mode": arm.root_mode, "rounds": arm.rounds, "probe": arm.probe,
+        sets[f"{arm.set_id}{suffix}"] = {
+                            "topology": arm.topology, "root_mode": arm.root_mode, "rounds": arm.rounds, "probe": arm.probe,
+                            "planned_set": arm.set_id, "archive_set": set_dir.name,
                             "manifest": manifest_path.name, "manifest_sha256": manifest_sha,
                             "manifest_last_commit": git_output(["log", "-1", "--format=%H", "--", manifest_path.name], manifest_path.parent),
                             "planned_worlds": len(expected_ids), "complete_worlds": sum(1 for x in worlds if x["complete"]),
@@ -211,6 +224,7 @@ def audit_stage(plan_path: Path, stage: str, archive_root: Path, preflight: bool
     return {
         "experiment": "EXP-003", "gate": gate, "stage": stage, "plan_version": plan.get("plan_version"),
         "plan_status": plan.get("status"), "plan_sha256": sha256_file(plan_path),
+        "model_set": model_set,
         "anchors": plan["anchors"], "controlled_configuration": cfg,
         "archive_root": portable_path(archive_root), "head_commit": git_output(["rev-parse", "HEAD"], PROJECT_ROOT),
         "frozen_runtime_drift": drift, "expected_run_class": expected_run_class,
@@ -228,8 +242,9 @@ def audit_stage(plan_path: Path, stage: str, archive_root: Path, preflight: bool
 
 def render_markdown(r: dict[str, Any]) -> str:
     t = r["totals"]
+    model_set_label = f" (model set `{r['model_set']}`)" if r.get("model_set") else ""
     lines = [
-        f"# EXP-003 Gate {r['gate']} {r['stage'].replace('_', ' ').title()} Corpus Integrity Audit v0.1",
+        f"# EXP-003 Gate {r['gate']} {r['stage'].replace('_', ' ').title()} Corpus Integrity Audit v0.1{model_set_label}",
         "",
         f"## Status",
         "",
@@ -245,7 +260,7 @@ def render_markdown(r: dict[str, Any]) -> str:
         f"- Derivation anchor: `{r['anchors'].get('derivation_anchor')}`",
         f"- HEAD at audit time: `{r['head_commit']}`",
         f"- Frozen runtime drift: {r['frozen_runtime_drift']}",
-        f"- Expected run class: `{r['expected_run_class']}`; model `{r['controlled_configuration'].get('model')}`; effort `{r['controlled_configuration'].get('reasoning_effort')}`; paired; reliability `{r['controlled_configuration'].get('sensor_reliability')}`",
+        f"- Expected run class: `{r['expected_run_class']}`; provider `{r['controlled_configuration'].get('provider')}`; model `{r['controlled_configuration'].get('model')}`; effort `{r['controlled_configuration'].get('reasoning_effort')}`; paired; reliability `{r['controlled_configuration'].get('sensor_reliability')}`",
         "",
         "## Corpus shape",
         "",
@@ -293,12 +308,15 @@ def main() -> None:
     parser.add_argument("--archive-root", type=Path, default=None)
     parser.add_argument("--preflight", action="store_true", help="audit a stub preflight tree instead of a live archive")
     parser.add_argument("--out-dir", type=Path, default=None, help="default experiments/EXP_003/audits/gate_<x>/")
+    parser.add_argument("--model-set", default=None,
+                        help="model-set plans only: the provider whose <set>_<provider> archives this audit covers")
     args = parser.parse_args()
     archive_root = args.archive_root or (EXP003 / "results" / "preflight" if args.preflight else DEFAULT_ARCHIVE_ROOT)
-    report = audit_stage(args.plan, args.stage, archive_root, preflight=args.preflight)
+    report = audit_stage(args.plan, args.stage, archive_root, preflight=args.preflight, model_set=args.model_set)
     out_dir = args.out_dir or (EXP003 / "audits" / f"gate_{report['gate'].lower()}")
     out_dir.mkdir(parents=True, exist_ok=True)
-    stem = f"EXP_003_GATE_{report['gate']}_{report['stage'].upper()}_CORPUS_AUDIT_v0.1"
+    model_set_stem = f"_{args.model_set.upper()}" if args.model_set else ""
+    stem = f"EXP_003_GATE_{report['gate']}_{report['stage'].upper()}{model_set_stem}_CORPUS_AUDIT_v0.1"
     (out_dir / f"{stem}.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     (out_dir / f"{stem}.md").write_text(render_markdown(report), encoding="utf-8")
     print(f"{report['status']}: {report['totals']['complete_worlds']}/{report['totals']['planned_worlds']} worlds complete, "
