@@ -26,6 +26,7 @@ and [replication plan](experiments/EXP_002/REPLICATION_PLAN_v0.1.md).
 - **Gate 3B** — closed under the frozen EXP-003 v0.1 design (tag `exp-003-gate3b-closed-v0.1`): the diamond fan-in with a two-root positive control, a probe-off arm and a probe-on solo control, two pre-registered stages, 72 worlds archived and audited, analysis rules committed before any value existed. Findings are recorded in [research/observations/EXP_003_gate_3b_observations_v0.1.md](research/observations/EXP_003_gate_3b_observations_v0.1.md).
 - **Gate 3C** — closed under the frozen EXP-003 v0.1 design (tag `exp-003-gate3c-closed-v0.1`): the five Gate 3A and 3B shapes without re-grounding on the same worlds, with same-day re-grounded twins and a drift gauge in Set 001 and historical twins in Set 002, 168 worlds archived and audited, analysis rules committed before any value existed. Findings are recorded in [research/observations/EXP_003_gate_3c_observations_v0.1.md](research/observations/EXP_003_gate_3c_observations_v0.1.md).
 - **Gate 3D** — prospective plan drafted; not frozen; no real-model calls made.
+- **Gate 3M** — prospective plan drafted (second provider, the four Gate 3A shapes on the Gate 3A Set 001 worlds, two model sets in one window); not frozen; no real-model calls made. See [experiments/EXP_003/GATE_3M_PLAN_v0.1.md](experiments/EXP_003/GATE_3M_PLAN_v0.1.md).
 
 This documentation reflects the current repository state as committed. It does not introduce new scientific conclusions beyond the preserved gate closures and their audit artifacts.
 
