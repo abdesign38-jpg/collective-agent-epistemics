@@ -2,14 +2,14 @@
   "plan_version": "GATE_3M_PLAN_v0.1",
   "experiment": "EXP-003",
   "gate": "3M",
-  "status": "DRAFT",
+  "status": "FROZEN",
   "status_note": "Set to FROZEN only in the commit that fills every anchor below. The orchestrator refuses live execution otherwise.",
   "anchors": {
     "gate3a_closure_checkpoint": "1daa069af7000613ba06af35714bc22764c1f409",
     "gate3c_closure_checkpoint": "4cc8afcb262495e5580fd4b50f847c02d16ac397",
     "frozen_runtime": "c54563bbb3f17e49c70e8e4f2e3a0369910d3c15",
     "protocol_tag": "exp-003-protocol-v0.1",
-    "plan_freeze_commit": "",
+    "plan_freeze_commit": "906033a6d50fea97b7a2ff715d88d5f2ea0ddd61",
     "derivation_anchor": "4cc8afcb262495e5580fd4b50f847c02d16ac397|exp-003-protocol-v0.1|GATE_3M_PLAN_v0.1"
   },
   "controlled_configuration": {
@@ -114,7 +114,12 @@
   "historical_baseline": {
     "experiment": "EXP-003",
     "gate": "3A",
-    "sets": ["ring_control_set_001", "solo_control_set_001", "dyad_set_001", "bounce_set_001"],
+    "sets": [
+      "ring_control_set_001",
+      "solo_control_set_001",
+      "dyad_set_001",
+      "bounce_set_001"
+    ],
     "archive": "experiments/EXP_003/results/archive/gate_3a",
     "note": "Same worlds, same model configuration as the openai model set, executed in October 2026. The openai set against these runs is the drift gauge (Gate 3C rule); the archived runs are never a denominator for the cross-provider comparison."
   }

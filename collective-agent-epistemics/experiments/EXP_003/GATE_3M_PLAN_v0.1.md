@@ -2,7 +2,7 @@
 
 ## Status
 
-**PLAN DRAFT / NOT FROZEN / NOT EXECUTED / NO REAL-MODEL CALLS MADE**
+**FROZEN.** Anchors filled in the plan commit `906033a6d50fea97b7a2ff715d88d5f2ea0ddd61`, which this status flip names as `plan_freeze_commit`; JSON twin set to `FROZEN` in this commit. Gates 3A and 3C are closed (`exp-003-gate3a-closed-v0.1`, `exp-003-gate3c-closed-v0.1`). No Gate 3M real-model call had been made before this commit; the Anthropic smoke run (run class `smoke_technical`, 7 calls, never archived) preceded it and is recorded in the smoke report held by the owner, not in the repository.
 
 Gate 3M may be frozen now: it requires Gate 3A closed (`exp-003-gate3a-closed-v0.1`) and takes Gate 3C's closure (`exp-003-gate3c-closed-v0.1`, `4cc8afc`) as its derivation anchor. It does not require Gate 3D; Gate 3D's plan is unchanged and its deferral reason stands. The research index names a second-model replication as one of the owner's approved next steps; this plan is the first of them, on the Gate 3A shapes rather than Gate 3B because Gate 3A has the simplest pre-registered descriptive findings to replicate and the cheapest arms.
 
