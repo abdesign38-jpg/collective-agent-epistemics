@@ -122,6 +122,11 @@ python -m experiments.EXP_003.gate_orchestrator --plan experiments/EXP_003/GATE_
 python -m experiments.EXP_003.tools.corpus_audit --plan experiments/EXP_003/GATE_3M_PLAN_v0.1.json --stage set_001 --model-set openai
 python -m experiments.EXP_003.tools.corpus_audit --plan experiments/EXP_003/GATE_3M_PLAN_v0.1.json --stage set_001 --model-set anthropic
 
+# Analysis, pre-registered in GATE_3M_PRIMARY_OUTCOME_AUDIT_SPEC_v0.1.md (read-only; each step refuses without the previous one's PASS record).
+python -m experiments.EXP_003.tools.gate3m_primary_outcome_audit --model-set openai
+python -m experiments.EXP_003.tools.gate3m_primary_outcome_audit --model-set anthropic
+python -m experiments.EXP_003.tools.gate3m_primary_outcome_audit --synthesis
+
 # Twin worlds must differ in provider and model only.
 python -m experiments.EXP_003.factors diff \
   experiments/EXP_003/results/archive/gate_3m/ring_set_001_openai/<canonical_id>/attempt_001 \
