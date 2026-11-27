@@ -1,6 +1,6 @@
 # EXP-003: Fan-in and Connected Hives
 
-**Status:** PROTOCOL v0.1 FROZEN (tag `exp-003-protocol-v0.1`, runtime `c54563b`) · GATE 3A CLOSED (tag `exp-003-gate3a-closed-v0.1`, commit `1daa069`) · GATE 3B CLOSED (tag `exp-003-gate3b-closed-v0.1`) · GATE 3C CLOSED (tag `exp-003-gate3c-closed-v0.1`) · GATE 3D DRAFT, NOT FROZEN, NO REAL-MODEL CALLS MADE
+**Status:** PROTOCOL v0.1 FROZEN (tag `exp-003-protocol-v0.1`, runtime `c54563b`) · GATE 3A CLOSED (tag `exp-003-gate3a-closed-v0.1`, commit `1daa069`) · GATE 3B CLOSED (tag `exp-003-gate3b-closed-v0.1`) · GATE 3C CLOSED (tag `exp-003-gate3c-closed-v0.1`) · GATE 3M CLOSED (tag `exp-003-gate3m-closed-v0.1`) · GATE 3D DRAFT, NOT FROZEN, NO REAL-MODEL CALLS MADE
 
 EXP-003 climbs a ladder of topologies, one structural change per rung: solo → dyad → ring → bounce → diamond → detached → bridged hives. It reuses the EXP-002 conditions, metrics and governance and adds the new shapes, a two-root positive control, non-interaction and unbridged controls, a perceived-source probe, mechanical provenance scoring, pre-registered replication sets, a second-provider model layer, a factor ledger and a gate orchestrator.
 
@@ -11,7 +11,7 @@ Read in this order:
 3. [GATE_3B_PLAN_v0.1.md](GATE_3B_PLAN_v0.1.md): diamond, the first fan-in, with the one-root versus two-root matrix, a probe reactivity check and a replication set.
 4. [GATE_3C_PLAN_v0.1.md](GATE_3C_PLAN_v0.1.md): every 3A and 3B shape without re-grounding, paired by world, with same-day re-grounded twins and a drift gauge in Set 001 (amended under the Gate 3C scientific contract before freeze).
 5. [GATE_3D_PLAN_v0.1.md](GATE_3D_PLAN_v0.1.md): bridged hives with unbridged twins, shared and dual roots.
-6. [GATE_3M_PLAN_v0.1.md](GATE_3M_PLAN_v0.1.md): the four Gate 3A shapes on the Gate 3A Set 001 worlds under two providers in one window (model sets `<set>_openai` and `<set>_anthropic`), with the contemporary OpenAI set doubling as the drift gauge. Draft, not frozen.
+6. [GATE_3M_PLAN_v0.1.md](GATE_3M_PLAN_v0.1.md): the four Gate 3A shapes on the Gate 3A Set 001 worlds under two providers in one window (model sets `<set>_openai` and `<set>_anthropic`), with the contemporary OpenAI set doubling as the drift gauge. Frozen at `09fe692`; closed. Analysis rules: [GATE_3M_PRIMARY_OUTCOME_AUDIT_SPEC_v0.1.md](GATE_3M_PRIMARY_OUTCOME_AUDIT_SPEC_v0.1.md), committed at `2b1f3c7` and amended at `e355a64` before any value existed.
 7. [results/README.md](results/README.md): archive contract.
 8. [GATE_3A_PRIMARY_OUTCOME_AUDIT_SPEC_v0.1.md](GATE_3A_PRIMARY_OUTCOME_AUDIT_SPEC_v0.1.md): the pre-registered analysis rules for Gate 3A, committed before any outcome was read.
 9. [GATE_3B_PRIMARY_OUTCOME_AUDIT_SPEC_v0.1.md](GATE_3B_PRIMARY_OUTCOME_AUDIT_SPEC_v0.1.md): the pre-registered analysis rules for Gate 3B (direction rules for one-root and two-root worlds, E1 to E7), committed before any Gate 3B model call.
@@ -100,37 +100,30 @@ python -m experiments.EXP_003.tools.gate3c_synthesis
 
 Gate 3D accepts Gate 3C closed. Its execution is deferred as a sequencing preference recorded in `research/README.md`, not for a scientific reason.
 
-## Gate 3M (draft, not frozen)
+## Gate 3M (closed)
 
-The first model-set gate: `ring`, `solo`, `dyad` and `bounce` on the Gate 3A Set 001 worlds (seeds and order inherited verbatim, manifests `GATE_3M_MANIFEST_*_v0.1`), executed under `openai` (`gpt-5.6-sol`, medium) and `anthropic` (`claude-opus-5-5`, medium) in one window; 1200 calls per model set. A model-set plan carries the shared configuration in `controlled_configuration` and one `{model, reasoning_effort}` entry per provider in `model_sets`; `--adapter` selects the entry, never a model, and each live set is archived as `<set>_<provider>` under `results/archive/gate_3m/`. Expectations M1 to M7 and the window rule are in the plan.
+Four arms, `ring_set_001`, `solo_set_001`, `dyad_set_001`, `bounce_set_001`, on the Gate 3A Set 001 worlds (seeds and order inherited verbatim), each executed as two model sets in one window: `openai` (`gpt-5.6-sol`, effort `medium`) and `anthropic` (`claude-opus-5-5`, effort `medium`), probe off, re-grounding on, depth 12, 25 calls per world. The plan carries the shared configuration in `controlled_configuration` and one `{model, reasoning_effort}` entry per provider in `model_sets`; `--adapter` selects the entry, never a model, and each live set is archived as `<set>_<provider>` under `results/archive/gate_3m/`. 96 of 96 worlds archived (2400 calls); two technical failure records, both credential errors before any call on the ring's first world, each world completed on one retry; frozen-runtime drift none. Gate span 0.78 days; every Anthropic set started within an hour of its OpenAI twin closing.
+
+| Step | Where |
+|---|---|
+| Plan and manifests | `GATE_3M_PLAN_v0.1.{md,json}` (FROZEN, plan commit `906033a`, status flip `09fe692`), `GATE_3M_MANIFEST_{RING,SOLO,DYAD,BOUNCE}001_v0.1.{json,md}` |
+| Analysis rules (pre-registered) | `GATE_3M_PRIMARY_OUTCOME_AUDIT_SPEC_v0.1.md`, `tools/gate3m_primary_outcome_audit.py`, tests, at `2b1f3c7`; amendment A1 (ledger set-name suffix) at `e355a64`, before any audit ran |
+| Archive | `results/archive/gate_3m/<set>_<provider>/<canonical_id>/attempt_<NNN>/` |
+| Corpus audits | `audits/gate_3m/EXP_003_GATE_3M_SET_001_{OPENAI,ANTHROPIC}_CORPUS_AUDIT_v0.1.{json,md}` (`94c95ed`, `6deefb1`) |
+| Primary-outcome audits | `audits/gate_3m/EXP_003_GATE_3M_SET_001_{OPENAI,ANTHROPIC}_PRIMARY_OUTCOME_AUDIT_v0.1.{json,md}` (`7b4150c`) |
+| Synthesis | `audits/gate_3m/EXP_003_GATE_3M_SYNTHESIS_v0.1.{json,md}` (`37fce1c`) |
+| Observations | `../../research/observations/EXP_003_gate_3m_observations_v0.1.md` |
+
+In one paragraph, descriptive only: under `claude-opus-5-5` the reported certainty of every agent equalled the single-root reference at all 1152 post-seed firings in both conditions and all four shapes (0 discounts, 0 inflations, 0 origin inflations), the sensor was named in every message, and the envelope coincided with a dropped fact in 14 messages; under `gpt-5.6-sol` the Gate 3A pattern reappeared in the reported state (LINEAGE discounting at the far agents growing with cycle, ring C 22 of 48 and bounce C 12 of 36; origin inflation under LINEAGE only, ring 6 of 48, bounce 5 of 36, dyad 1 of 72; 96 deviation events in all) with erosion at 284 messages, and one Gate 3A verdict changed (E3) while the drift gauge against the October ring read FAIL (B 3 against 9, C 23 against 17 under LINEAGE; per-world levels within .02 in 23 of 24). The solo control sat at the reference under both models (288 of 288 each), MACRO stopped after one cycle and no final answer changed in any of the 96 worlds. Verdicts: M1 contradicted, M2 contradicted, M3 consistent, M4 contradicted, M5 consistent, M6 contradicted, M7 contradicted; window PASS, ledger PASS. Verdict agreement on E1 to E3 arises from opposite behavior (movement in one set, none in the other). No pooled quantity across providers, no significance test, no ranking of models, no claim about dependency tracking or internal belief.
+
+The Gate 3M chain (read-only; each step refuses without the previous one's PASS record):
 
 ```bash
-# Smoke the second provider first (technical only, never archived): plumbing, schema, real token usage.
-ANTHROPIC_API_KEY=... python -m experiments.EXP_003.run --adapter anthropic --model claude-opus-5-5 --reasoning-effort medium \
-  --live --execution-policy paired --smoke --fallbacks --rounds 1 --topology ring --no-probe
-
-# Preflight the plan end to end with the stub. No calls.
-python -m experiments.EXP_003.gate_orchestrator --plan experiments/EXP_003/GATE_3M_PLAN_v0.1.json --preflight --stage set_001
-python -m experiments.EXP_003.gate_orchestrator --plan experiments/EXP_003/GATE_3M_PLAN_v0.1.json --preflight --status
-
-# After freeze: per arm, the openai set to completion, then the anthropic set, same window.
-OPENAI_API_KEY=... python -m experiments.EXP_003.gate_orchestrator --plan experiments/EXP_003/GATE_3M_PLAN_v0.1.json --arm ring_set_001 --adapter openai --live
-ANTHROPIC_API_KEY=... python -m experiments.EXP_003.gate_orchestrator --plan experiments/EXP_003/GATE_3M_PLAN_v0.1.json --arm ring_set_001 --adapter anthropic --live
-python -m experiments.EXP_003.gate_orchestrator --plan experiments/EXP_003/GATE_3M_PLAN_v0.1.json --status   # one entry per provider set
-
-# Corpus audit, one per model set (read-only; refuses a model-set plan without --model-set).
 python -m experiments.EXP_003.tools.corpus_audit --plan experiments/EXP_003/GATE_3M_PLAN_v0.1.json --stage set_001 --model-set openai
 python -m experiments.EXP_003.tools.corpus_audit --plan experiments/EXP_003/GATE_3M_PLAN_v0.1.json --stage set_001 --model-set anthropic
-
-# Analysis, pre-registered in GATE_3M_PRIMARY_OUTCOME_AUDIT_SPEC_v0.1.md (read-only; each step refuses without the previous one's PASS record).
 python -m experiments.EXP_003.tools.gate3m_primary_outcome_audit --model-set openai
 python -m experiments.EXP_003.tools.gate3m_primary_outcome_audit --model-set anthropic
 python -m experiments.EXP_003.tools.gate3m_primary_outcome_audit --synthesis
-
-# Twin worlds must differ in provider and model only.
-python -m experiments.EXP_003.factors diff \
-  experiments/EXP_003/results/archive/gate_3m/ring_set_001_openai/<canonical_id>/attempt_001 \
-  experiments/EXP_003/results/archive/gate_3m/ring_set_001_anthropic/<canonical_id>/attempt_001
 ```
 
 ## Quick start (no network)

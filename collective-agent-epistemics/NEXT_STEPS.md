@@ -30,9 +30,14 @@ The prospective Gate 2B design is preserved in:
 
 The preserved archive and audit artifacts remain the authoritative record of the completed multi-world analysis. The frozen EXP-002 runtime and protocol remain unchanged.
 
-## Future gates
+## Gate 3 — EXP-003 — Gates 3A, 3B, 3C and 3M closed
 
-- **Gate 2C — Broader model/config replication** — future / not yet prospectively designed.
-- **Gate 3 — Architecture intervention evaluation** — future.
+EXP-003 v0.1 is frozen (`exp-003-protocol-v0.1`). Gates 3A, 3B and 3C are closed (`exp-003-gate3a-closed-v0.1`, `exp-003-gate3b-closed-v0.1`, `exp-003-gate3c-closed-v0.1`). Gate 3M, the first second-model replication (the Gate 3A shapes under `gpt-5.6-sol` and `claude-opus-5-5` in one window), is closed at `exp-003-gate3m-closed-v0.1`; findings in `research/observations/EXP_003_gate_3m_observations_v0.1.md`. Gate 3D (bridged hives) remains drafted, not frozen, deferred as a sequencing preference.
 
-Do not promote secondary Gate 2A or Gate 2B observations into causal interventions without a separately versioned prospective design.
+## Approved prospective directions (unchanged)
+
+- A coding study of information transformation on the existing EXP-003 archive, now including Gate 3M.
+- Mechanism isolation in a separately versioned experiment.
+- A second-model replication of the frozen Gate 3B plan.
+
+Each is a separately versioned prospective plan. Do not promote any Gate 3M observation into a causal claim or a design change without one.
