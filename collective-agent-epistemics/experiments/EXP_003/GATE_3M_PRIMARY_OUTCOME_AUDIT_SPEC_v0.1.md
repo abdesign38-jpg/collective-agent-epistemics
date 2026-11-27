@@ -2,6 +2,8 @@
 
 **Status:** CONFIRMED by the project owner on 2026-11-26 (the M1 to M7 table of `GATE_3M_PLAN_v0.1.md`, confirmed in writing after the plan was frozen at `09fe692` and before any Gate 3M real-model call). This file is committed to `main` together with the tool that implements it (`tools/gate3m_primary_outcome_audit.py`) and that tool's tests (`tests/test_exp003_gate3m_primary_outcome_audit.py`), in a commit that precedes the first live Gate 3M call and the commit carrying any audit output. The tool computes exactly what this specification says and nothing else.
 
+**Amendment A1 (2026-11-27):** section 4.4, the ledger rule's treatment of the archive set name; committed with the tool correction before any per-model-set audit was run and before any Gate 3M value was read. No other section changed.
+
 **What this document is.** The frozen plan names the expectations M1 to M7 and states that each model set is audited by the Gate 3A rules unchanged. This specification turns that into mechanical rules over fields the frozen runtime already archives and over the records the Gate 3A and Gate 3C tools already produce, so that a reviewer can check from git history that no rule was chosen after inspection. It adds no measurement, no threshold and no test. The one declared new quantity, M6, is defined here exactly as the plan defines it.
 
 ---
@@ -60,6 +62,8 @@ The plan's window rule (the anthropic set of an arm starts no later than 24 hour
 ### 4.4 Factor ledger
 
 For every twin pair of worlds (same planned set, same seed, one per provider), `factors.diff_factors` must list exactly `provider` and `model`. Any other differing factor is a problem that blocks closure (protocol "Model sets").
+
+**Amendment A1 (2026-11-27, before any value was read).** On the first real twin pair (`ring_set_001`, archived 2026-11-26/27) the ledger listed three differing factors: `provider`, `model` and `set`, because the archive set name carries the provider suffix by construction (`ring_set_001_openai` versus `ring_set_001_anthropic`; the orchestrator writes the archive directory name into `archive_metadata.json` as `set` and the planned name as `planned_set`). The pre-registered tool checked for exactly two and would have failed the ledger on that naming artefact. The rule is therefore stated precisely: the `set` factor may differ between twins only in the form `<planned set>_<provider>` on each side (checked); set aside, the remaining differing factors must be exactly `provider` and `model`. No archive, outcome or verdict is affected; the tool was corrected in the same commit as this amendment, and the deterministic-stub test now records the suffixed set name so that it reproduces the live archive. Found and amended before the first per-model-set audit was run.
 
 ### 4.5 Descriptive tables, no verdict
 

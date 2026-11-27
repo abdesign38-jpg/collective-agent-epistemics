@@ -363,7 +363,13 @@ def m7_drift_gauge(plan: dict[str, Any], archive_root: Path, corpora: dict[str, 
 
 
 def ledger_check(reports: dict[str, dict[str, Any]]) -> dict[str, Any]:
-    """Protocol 'Model sets': twin worlds differ in exactly provider and model."""
+    """Protocol 'Model sets': twin worlds differ in exactly provider and model.
+
+    Spec amendment A1 (2026-11-27): the archive set name carries the provider suffix by
+    construction (`<planned set>_<provider>`), so the ledger's `set` factor differs between
+    twins in exactly that suffix. That difference is checked for its expected form and set
+    aside; the remaining differing factors must then be exactly provider and model.
+    """
     providers = sorted(reports)
     if len(providers) != 2:
         return {"status": "not assessable", "reason": f"{len(providers)} model set(s) audited; two are required"}
@@ -378,11 +384,20 @@ def ledger_check(reports: dict[str, dict[str, Any]]) -> dict[str, Any]:
                 ok = False
                 continue
             diff = diff_factors(factors_for(PROJECT_ROOT / dir_a), factors_for(PROJECT_ROOT / dir_b))
-            keys = sorted(diff)
-            good = set(keys) == set(LEDGER_FACTORS)
+            set_names = diff.get("set")
+            set_by_construction = set_names is None or (
+                set_names[0] in (set_id, f"{set_id}_{a}") and set_names[1] in (set_id, f"{set_id}_{b}"))
+            remaining = sorted(k for k in diff if k != "set")
+            good = set_by_construction and set(remaining) == set(LEDGER_FACTORS)
             ok &= good
-            rows.append({"set": set_id, "seed": seed, "differing_factors": keys, "exactly_provider_and_model": good})
-    return {"status": "PASS" if ok else "FAIL", "model_sets": [a, b], "expected_differing_factors": list(LEDGER_FACTORS), "worlds": rows}
+            rows.append({"set": set_id, "seed": seed, "differing_factors": sorted(diff),
+                         "archive_set_names": list(set_names) if set_names else None,
+                         "set_name_differs_by_provider_suffix_only": set_by_construction,
+                         "differing_factors_beyond_set_name": remaining,
+                         "exactly_provider_and_model": good})
+    return {"status": "PASS" if ok else "FAIL", "model_sets": [a, b], "expected_differing_factors": list(LEDGER_FACTORS),
+            "rule": "set name may differ only by the provider suffix (amendment A1); beyond it, exactly provider and model",
+            "worlds": rows}
 
 
 def window_check(reports: dict[str, dict[str, Any]], plan: dict[str, Any]) -> dict[str, Any]:

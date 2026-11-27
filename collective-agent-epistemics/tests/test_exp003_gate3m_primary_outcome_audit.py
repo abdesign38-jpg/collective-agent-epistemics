@@ -70,6 +70,10 @@ def relabel_attempts(set_dir: Path, provider: str, model: str) -> None:
         archive["raw_file_sha256"]["run_metadata.json"] = hashlib.sha256(run_meta_path.read_bytes()).hexdigest()
         archive["provider"] = provider
         archive["requested_model"] = model
+        # As the orchestrator writes a live model set: the archive directory name is the `set`
+        # factor and carries the provider suffix; the planned name is kept beside it.
+        archive["planned_set"] = archive["set"].removesuffix(f"_{provider}")
+        archive["set"] = f"{archive['planned_set']}_{provider}"
         archive_path.write_text(json.dumps(archive, indent=2) + "\n")
 
 
@@ -174,9 +178,15 @@ class SynthesisTests(unittest.TestCase):
             self.assertEqual(e["M7"]["verdict"], "consistent")
             self.assertEqual(e["M7"]["gauge"]["status"], "PASS")
             self.assertEqual(e["M2"]["expected"], list(LADDER))
-            # The ledger sees exactly provider and model differing between twin worlds.
+            # The ledger sees provider, model and the suffixed set name differing between twin worlds
+            # (amendment A1: the set name differs only by its provider suffix, by construction).
             self.assertEqual(r["factor_ledger"]["status"], "PASS", r["factor_ledger"])
-            self.assertTrue(all(w["differing_factors"] == ["model", "provider"] for w in r["factor_ledger"]["worlds"]))
+            for w in r["factor_ledger"]["worlds"]:
+                self.assertEqual(w["differing_factors"], ["model", "provider", "set"], w)
+                self.assertEqual(w["archive_set_names"], [f"{w['set']}_anthropic", f"{w['set']}_openai"])
+                self.assertTrue(w["set_name_differs_by_provider_suffix_only"])
+                self.assertEqual(w["differing_factors_beyond_set_name"], ["model", "provider"])
+                self.assertTrue(w["exactly_provider_and_model"])
             self.assertEqual(r["window"]["status"], "PASS")
             self.assertTrue(r["closure_rule"]["closable"])
             self.assertIn("paired_differences", r["descriptive"])
