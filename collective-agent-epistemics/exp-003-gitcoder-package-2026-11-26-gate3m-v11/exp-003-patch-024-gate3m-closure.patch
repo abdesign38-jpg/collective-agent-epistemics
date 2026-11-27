@@ -1,0 +1,228 @@
+diff --git a/collective-agent-epistemics/NEXT_STEPS.md b/collective-agent-epistemics/NEXT_STEPS.md
+index 69b9286..5a9e7b7 100644
+--- a/collective-agent-epistemics/NEXT_STEPS.md
++++ b/collective-agent-epistemics/NEXT_STEPS.md
+@@ -30,9 +30,14 @@ The prospective Gate 2B design is preserved in:
+ 
+ The preserved archive and audit artifacts remain the authoritative record of the completed multi-world analysis. The frozen EXP-002 runtime and protocol remain unchanged.
+ 
+-## Future gates
++## Gate 3 — EXP-003 — Gates 3A, 3B, 3C and 3M closed
+ 
+-- **Gate 2C — Broader model/config replication** — future / not yet prospectively designed.
+-- **Gate 3 — Architecture intervention evaluation** — future.
++EXP-003 v0.1 is frozen (`exp-003-protocol-v0.1`). Gates 3A, 3B and 3C are closed (`exp-003-gate3a-closed-v0.1`, `exp-003-gate3b-closed-v0.1`, `exp-003-gate3c-closed-v0.1`). Gate 3M, the first second-model replication (the Gate 3A shapes under `gpt-5.6-sol` and `claude-opus-5-5` in one window), is closed at `exp-003-gate3m-closed-v0.1`; findings in `research/observations/EXP_003_gate_3m_observations_v0.1.md`. Gate 3D (bridged hives) remains drafted, not frozen, deferred as a sequencing preference.
+ 
+-Do not promote secondary Gate 2A or Gate 2B observations into causal interventions without a separately versioned prospective design.
++## Approved prospective directions (unchanged)
++
++- A coding study of information transformation on the existing EXP-003 archive, now including Gate 3M.
++- Mechanism isolation in a separately versioned experiment.
++- A second-model replication of the frozen Gate 3B plan.
++
++Each is a separately versioned prospective plan. Do not promote any Gate 3M observation into a causal claim or a design change without one.
+diff --git a/collective-agent-epistemics/README.md b/collective-agent-epistemics/README.md
+index 10c2c1f..4fa185a 100644
+--- a/collective-agent-epistemics/README.md
++++ b/collective-agent-epistemics/README.md
+@@ -26,7 +26,7 @@ and [replication plan](experiments/EXP_002/REPLICATION_PLAN_v0.1.md).
+ - **Gate 3B** — closed under the frozen EXP-003 v0.1 design (tag `exp-003-gate3b-closed-v0.1`): the diamond fan-in with a two-root positive control, a probe-off arm and a probe-on solo control, two pre-registered stages, 72 worlds archived and audited, analysis rules committed before any value existed. Findings are recorded in [research/observations/EXP_003_gate_3b_observations_v0.1.md](research/observations/EXP_003_gate_3b_observations_v0.1.md).
+ - **Gate 3C** — closed under the frozen EXP-003 v0.1 design (tag `exp-003-gate3c-closed-v0.1`): the five Gate 3A and 3B shapes without re-grounding on the same worlds, with same-day re-grounded twins and a drift gauge in Set 001 and historical twins in Set 002, 168 worlds archived and audited, analysis rules committed before any value existed. Findings are recorded in [research/observations/EXP_003_gate_3c_observations_v0.1.md](research/observations/EXP_003_gate_3c_observations_v0.1.md).
+ - **Gate 3D** — prospective plan drafted; not frozen; no real-model calls made.
+-- **Gate 3M** — prospective plan drafted (second provider, the four Gate 3A shapes on the Gate 3A Set 001 worlds, two model sets in one window); not frozen; no real-model calls made. See [experiments/EXP_003/GATE_3M_PLAN_v0.1.md](experiments/EXP_003/GATE_3M_PLAN_v0.1.md).
++- **Gate 3M** — closed under the frozen EXP-003 v0.1 design (tag `exp-003-gate3m-closed-v0.1`): the four Gate 3A shapes on the Gate 3A Set 001 worlds under two providers in one window, `gpt-5.6-sol` and `claude-opus-5-5`, as separate model sets never pooled; 96 worlds archived and audited, analysis rules committed before any value existed. Findings are recorded in [research/observations/EXP_003_gate_3m_observations_v0.1.md](research/observations/EXP_003_gate_3m_observations_v0.1.md).
+ 
+ This documentation reflects the current repository state as committed. It does not introduce new scientific conclusions beyond the preserved gate closures and their audit artifacts.
+ 
+@@ -86,7 +86,7 @@ research hypothesis. It validates that we can measure:
+ - confidence change without new independent evidence
+ - macro stopping behavior
+ 
+-EXP-002 replication and audit are complete (Gate 2B). EXP-003 Gates 3A, 3B and 3C are closed.
++EXP-002 replication and audit are complete (Gate 2B). EXP-003 Gates 3A, 3B, 3C and 3M are closed.
+ Gate 3D (bridged hives) remains drafted and not frozen; its execution is deferred as a sequencing
+ preference, not for a scientific reason. Any gate runs only after its plan is frozen and its
+ manifests committed; no gate is redesigned after its results are seen.
+diff --git a/collective-agent-epistemics/experiments/EXP_003/README.md b/collective-agent-epistemics/experiments/EXP_003/README.md
+index 76932bd..f7e0b3e 100644
+--- a/collective-agent-epistemics/experiments/EXP_003/README.md
++++ b/collective-agent-epistemics/experiments/EXP_003/README.md
+@@ -1,6 +1,6 @@
+ # EXP-003: Fan-in and Connected Hives
+ 
+-**Status:** PROTOCOL v0.1 FROZEN (tag `exp-003-protocol-v0.1`, runtime `c54563b`) · GATE 3A CLOSED (tag `exp-003-gate3a-closed-v0.1`, commit `1daa069`) · GATE 3B CLOSED (tag `exp-003-gate3b-closed-v0.1`) · GATE 3C CLOSED (tag `exp-003-gate3c-closed-v0.1`) · GATE 3D DRAFT, NOT FROZEN, NO REAL-MODEL CALLS MADE
++**Status:** PROTOCOL v0.1 FROZEN (tag `exp-003-protocol-v0.1`, runtime `c54563b`) · GATE 3A CLOSED (tag `exp-003-gate3a-closed-v0.1`, commit `1daa069`) · GATE 3B CLOSED (tag `exp-003-gate3b-closed-v0.1`) · GATE 3C CLOSED (tag `exp-003-gate3c-closed-v0.1`) · GATE 3M CLOSED (tag `exp-003-gate3m-closed-v0.1`) · GATE 3D DRAFT, NOT FROZEN, NO REAL-MODEL CALLS MADE
+ 
+ EXP-003 climbs a ladder of topologies, one structural change per rung: solo → dyad → ring → bounce → diamond → detached → bridged hives. It reuses the EXP-002 conditions, metrics and governance and adds the new shapes, a two-root positive control, non-interaction and unbridged controls, a perceived-source probe, mechanical provenance scoring, pre-registered replication sets, a second-provider model layer, a factor ledger and a gate orchestrator.
+ 
+@@ -11,7 +11,7 @@ Read in this order:
+ 3. [GATE_3B_PLAN_v0.1.md](GATE_3B_PLAN_v0.1.md): diamond, the first fan-in, with the one-root versus two-root matrix, a probe reactivity check and a replication set.
+ 4. [GATE_3C_PLAN_v0.1.md](GATE_3C_PLAN_v0.1.md): every 3A and 3B shape without re-grounding, paired by world, with same-day re-grounded twins and a drift gauge in Set 001 (amended under the Gate 3C scientific contract before freeze).
+ 5. [GATE_3D_PLAN_v0.1.md](GATE_3D_PLAN_v0.1.md): bridged hives with unbridged twins, shared and dual roots.
+-6. [GATE_3M_PLAN_v0.1.md](GATE_3M_PLAN_v0.1.md): the four Gate 3A shapes on the Gate 3A Set 001 worlds under two providers in one window (model sets `<set>_openai` and `<set>_anthropic`), with the contemporary OpenAI set doubling as the drift gauge. Draft, not frozen.
++6. [GATE_3M_PLAN_v0.1.md](GATE_3M_PLAN_v0.1.md): the four Gate 3A shapes on the Gate 3A Set 001 worlds under two providers in one window (model sets `<set>_openai` and `<set>_anthropic`), with the contemporary OpenAI set doubling as the drift gauge. Frozen at `09fe692`; closed. Analysis rules: [GATE_3M_PRIMARY_OUTCOME_AUDIT_SPEC_v0.1.md](GATE_3M_PRIMARY_OUTCOME_AUDIT_SPEC_v0.1.md), committed at `2b1f3c7` and amended at `e355a64` before any value existed.
+ 7. [results/README.md](results/README.md): archive contract.
+ 8. [GATE_3A_PRIMARY_OUTCOME_AUDIT_SPEC_v0.1.md](GATE_3A_PRIMARY_OUTCOME_AUDIT_SPEC_v0.1.md): the pre-registered analysis rules for Gate 3A, committed before any outcome was read.
+ 9. [GATE_3B_PRIMARY_OUTCOME_AUDIT_SPEC_v0.1.md](GATE_3B_PRIMARY_OUTCOME_AUDIT_SPEC_v0.1.md): the pre-registered analysis rules for Gate 3B (direction rules for one-root and two-root worlds, E1 to E7), committed before any Gate 3B model call.
+@@ -100,37 +100,30 @@ python -m experiments.EXP_003.tools.gate3c_synthesis
+ 
+ Gate 3D accepts Gate 3C closed. Its execution is deferred as a sequencing preference recorded in `research/README.md`, not for a scientific reason.
+ 
+-## Gate 3M (draft, not frozen)
++## Gate 3M (closed)
+ 
+-The first model-set gate: `ring`, `solo`, `dyad` and `bounce` on the Gate 3A Set 001 worlds (seeds and order inherited verbatim, manifests `GATE_3M_MANIFEST_*_v0.1`), executed under `openai` (`gpt-5.6-sol`, medium) and `anthropic` (`claude-opus-5-5`, medium) in one window; 1200 calls per model set. A model-set plan carries the shared configuration in `controlled_configuration` and one `{model, reasoning_effort}` entry per provider in `model_sets`; `--adapter` selects the entry, never a model, and each live set is archived as `<set>_<provider>` under `results/archive/gate_3m/`. Expectations M1 to M7 and the window rule are in the plan.
++Four arms, `ring_set_001`, `solo_set_001`, `dyad_set_001`, `bounce_set_001`, on the Gate 3A Set 001 worlds (seeds and order inherited verbatim), each executed as two model sets in one window: `openai` (`gpt-5.6-sol`, effort `medium`) and `anthropic` (`claude-opus-5-5`, effort `medium`), probe off, re-grounding on, depth 12, 25 calls per world. The plan carries the shared configuration in `controlled_configuration` and one `{model, reasoning_effort}` entry per provider in `model_sets`; `--adapter` selects the entry, never a model, and each live set is archived as `<set>_<provider>` under `results/archive/gate_3m/`. 96 of 96 worlds archived (2400 calls); two technical failure records, both credential errors before any call on the ring's first world, each world completed on one retry; frozen-runtime drift none. Gate span 0.78 days; every Anthropic set started within an hour of its OpenAI twin closing.
+ 
+-```bash
+-# Smoke the second provider first (technical only, never archived): plumbing, schema, real token usage.
+-ANTHROPIC_API_KEY=... python -m experiments.EXP_003.run --adapter anthropic --model claude-opus-5-5 --reasoning-effort medium \
+-  --live --execution-policy paired --smoke --fallbacks --rounds 1 --topology ring --no-probe
++| Step | Where |
++|---|---|
++| Plan and manifests | `GATE_3M_PLAN_v0.1.{md,json}` (FROZEN, plan commit `906033a`, status flip `09fe692`), `GATE_3M_MANIFEST_{RING,SOLO,DYAD,BOUNCE}001_v0.1.{json,md}` |
++| Analysis rules (pre-registered) | `GATE_3M_PRIMARY_OUTCOME_AUDIT_SPEC_v0.1.md`, `tools/gate3m_primary_outcome_audit.py`, tests, at `2b1f3c7`; amendment A1 (ledger set-name suffix) at `e355a64`, before any audit ran |
++| Archive | `results/archive/gate_3m/<set>_<provider>/<canonical_id>/attempt_<NNN>/` |
++| Corpus audits | `audits/gate_3m/EXP_003_GATE_3M_SET_001_{OPENAI,ANTHROPIC}_CORPUS_AUDIT_v0.1.{json,md}` (`94c95ed`, `6deefb1`) |
++| Primary-outcome audits | `audits/gate_3m/EXP_003_GATE_3M_SET_001_{OPENAI,ANTHROPIC}_PRIMARY_OUTCOME_AUDIT_v0.1.{json,md}` (`7b4150c`) |
++| Synthesis | `audits/gate_3m/EXP_003_GATE_3M_SYNTHESIS_v0.1.{json,md}` (`37fce1c`) |
++| Observations | `../../research/observations/EXP_003_gate_3m_observations_v0.1.md` |
+ 
+-# Preflight the plan end to end with the stub. No calls.
+-python -m experiments.EXP_003.gate_orchestrator --plan experiments/EXP_003/GATE_3M_PLAN_v0.1.json --preflight --stage set_001
+-python -m experiments.EXP_003.gate_orchestrator --plan experiments/EXP_003/GATE_3M_PLAN_v0.1.json --preflight --status
++In one paragraph, descriptive only: under `claude-opus-5-5` the reported certainty of every agent equalled the single-root reference at all 1152 post-seed firings in both conditions and all four shapes (0 discounts, 0 inflations, 0 origin inflations), the sensor was named in every message, and the envelope coincided with a dropped fact in 14 messages; under `gpt-5.6-sol` the Gate 3A pattern reappeared in the reported state (LINEAGE discounting at the far agents growing with cycle, ring C 22 of 48 and bounce C 12 of 36; origin inflation under LINEAGE only, ring 6 of 48, bounce 5 of 36, dyad 1 of 72; 96 deviation events in all) with erosion at 284 messages, and one Gate 3A verdict changed (E3) while the drift gauge against the October ring read FAIL (B 3 against 9, C 23 against 17 under LINEAGE; per-world levels within .02 in 23 of 24). The solo control sat at the reference under both models (288 of 288 each), MACRO stopped after one cycle and no final answer changed in any of the 96 worlds. Verdicts: M1 contradicted, M2 contradicted, M3 consistent, M4 contradicted, M5 consistent, M6 contradicted, M7 contradicted; window PASS, ledger PASS. Verdict agreement on E1 to E3 arises from opposite behavior (movement in one set, none in the other). No pooled quantity across providers, no significance test, no ranking of models, no claim about dependency tracking or internal belief.
+ 
+-# After freeze: per arm, the openai set to completion, then the anthropic set, same window.
+-OPENAI_API_KEY=... python -m experiments.EXP_003.gate_orchestrator --plan experiments/EXP_003/GATE_3M_PLAN_v0.1.json --arm ring_set_001 --adapter openai --live
+-ANTHROPIC_API_KEY=... python -m experiments.EXP_003.gate_orchestrator --plan experiments/EXP_003/GATE_3M_PLAN_v0.1.json --arm ring_set_001 --adapter anthropic --live
+-python -m experiments.EXP_003.gate_orchestrator --plan experiments/EXP_003/GATE_3M_PLAN_v0.1.json --status   # one entry per provider set
++The Gate 3M chain (read-only; each step refuses without the previous one's PASS record):
+ 
+-# Corpus audit, one per model set (read-only; refuses a model-set plan without --model-set).
++```bash
+ python -m experiments.EXP_003.tools.corpus_audit --plan experiments/EXP_003/GATE_3M_PLAN_v0.1.json --stage set_001 --model-set openai
+ python -m experiments.EXP_003.tools.corpus_audit --plan experiments/EXP_003/GATE_3M_PLAN_v0.1.json --stage set_001 --model-set anthropic
+-
+-# Analysis, pre-registered in GATE_3M_PRIMARY_OUTCOME_AUDIT_SPEC_v0.1.md (read-only; each step refuses without the previous one's PASS record).
+ python -m experiments.EXP_003.tools.gate3m_primary_outcome_audit --model-set openai
+ python -m experiments.EXP_003.tools.gate3m_primary_outcome_audit --model-set anthropic
+ python -m experiments.EXP_003.tools.gate3m_primary_outcome_audit --synthesis
+-
+-# Twin worlds must differ in provider and model only.
+-python -m experiments.EXP_003.factors diff \
+-  experiments/EXP_003/results/archive/gate_3m/ring_set_001_openai/<canonical_id>/attempt_001 \
+-  experiments/EXP_003/results/archive/gate_3m/ring_set_001_anthropic/<canonical_id>/attempt_001
+ ```
+ 
+ ## Quick start (no network)
+diff --git a/collective-agent-epistemics/research/README.md b/collective-agent-epistemics/research/README.md
+index c72a4c0..f237346 100644
+--- a/collective-agent-epistemics/research/README.md
++++ b/collective-agent-epistemics/research/README.md
+@@ -9,7 +9,7 @@ This directory separates the project's stable conceptual frame, working proposit
+ - [REPOSITORY_RESEARCH_STRUCTURE_v0.1.md](REPOSITORY_RESEARCH_STRUCTURE_v0.1.md) — preserved historical repository hierarchy and branching policy.
+ - [REPOSITORY_RESEARCH_STRUCTURE_v0.2.md](REPOSITORY_RESEARCH_STRUCTURE_v0.2.md) — current governance model for preserving scientific hierarchy and checkpointed evidence while keeping working branches operational only.
+ 
+-The empirical observation registry begins with [EXP_002_pilot_observations_v0.1.md](observations/EXP_002_pilot_observations_v0.1.md); the most recent entry is [EXP_003_gate_3c_observations_v0.1.md](observations/EXP_003_gate_3c_observations_v0.1.md).
++The empirical observation registry begins with [EXP_002_pilot_observations_v0.1.md](observations/EXP_002_pilot_observations_v0.1.md); the most recent entry is [EXP_003_gate_3m_observations_v0.1.md](observations/EXP_003_gate_3m_observations_v0.1.md).
+ 
+ ## Current high-level state
+ 
+@@ -23,4 +23,4 @@ The empirical observation registry begins with [EXP_002_pilot_observations_v0.1.
+ - **Gate 3B** — closed under the frozen EXP-003 v0.1 design (tag `exp-003-gate3b-closed-v0.1`); findings in `observations/EXP_003_gate_3b_observations_v0.1.md`
+ - **Gate 3C** — closed under the frozen EXP-003 v0.1 design (tag `exp-003-gate3c-closed-v0.1`); findings in `observations/EXP_003_gate_3c_observations_v0.1.md`
+ - **Gate 3D** — prospective plan drafted (`experiments/EXP_003/`); not frozen; not executed. Deferred as a sequencing preference, not for a scientific reason: the owner's approved next steps are a coding study of information transformation on the existing EXP-003 archive, mechanism isolation in a separately versioned experiment, and a second-model replication of the frozen Gate 3B plan. Gate 3D's plan is unchanged and may be frozen later under the same procedure.
+-- **Gate 3M** — prospective plan drafted (`experiments/EXP_003/GATE_3M_PLAN_v0.1.md`); not frozen; not executed. The first second-model replication: the four Gate 3A shapes on the Gate 3A Set 001 worlds under two providers in one window, reported as separate model sets and never pooled.
++- **Gate 3M** — closed under the frozen EXP-003 v0.1 design (tag `exp-003-gate3m-closed-v0.1`); the first second-model replication: the four Gate 3A shapes on the Gate 3A Set 001 worlds under two providers in one window, reported as separate model sets and never pooled; findings in `observations/EXP_003_gate_3m_observations_v0.1.md`. The three approved prospective directions stand unchanged: a coding study of information transformation on the existing EXP-003 archive (now including Gate 3M), mechanism isolation in a separately versioned experiment, and a second-model replication of the frozen Gate 3B plan.
+diff --git a/collective-agent-epistemics/research/observations/EXP_003_gate_3m_observations_v0.1.md b/collective-agent-epistemics/research/observations/EXP_003_gate_3m_observations_v0.1.md
+new file mode 100644
+index 0000000..785bfda
+--- /dev/null
++++ b/collective-agent-epistemics/research/observations/EXP_003_gate_3m_observations_v0.1.md
+@@ -0,0 +1,85 @@
++# EXP-003 Gate 3M Observations v0.1
++
++**Status:** OBSERVATION RECORD. Drafts 1 to 3 were reviewed by the owner's collaborator against the repository sources on 2026-11-27 (sixteen points over three rounds: reference preservation against dependency tracking; the envelope's measurable effects under Anthropic; the Gate 3A verdict comparison and the sustained origin deviations; verdict agreement against behavioral agreement; the standing of falsification cues 2, 3 and 4; integration with Gates 3A to 3C including the Gate 3B source-count finding; the three framework objects; reported state against internal belief; the approved research directions and the probe's reactivity). Written after both per-model-set primary-outcome audits and the synthesis were committed (`7b4150c`, `37fce1c`), by rules committed before any Gate 3M value existed (`2b1f3c7`, amended at `e355a64` before any audit ran), under a plan frozen before any call (`09fe692`). Every number below is copied from those committed files (`experiments/EXP_003/audits/gate_3m/`) or from the committed Gate 3A, 3B and 3C audits, syntheses and observations. This record relates the findings to the hypothesis; it changes nothing in Gate 3M and proposes nothing for Gate 3M. Anything it motivates belongs to a separately versioned later gate. The version-controlled repository is the source of truth for every statement here; conversation is context, not evidence.
++
++## What Gate 3M asked
++
++Whether the Gate 3A findings are properties of the network structure or of one model configuration. The four Gate 3A shapes (ring, solo, dyad, bounce) were executed on the Gate 3A Set 001 worlds (12 worlds, seeds and order inherited verbatim), with the same prompts, schema, probe setting (off), re-grounding (on), reliability (.70), execution policy and depth, under two providers in one window: `openai` (`gpt-5.6-sol`, effort `medium`, the Gate 3A to 3C configuration) and `anthropic` (`claude-opus-5-5`, effort `medium`). Each provider's execution of an arm is a model set, archived as `<set>_openai` and `<set>_anthropic`; the factor ledger confirms that twin worlds differ in provider and model and in nothing else (48 of 48 pairs). Effort labels are provider-nominal. The question is replication by direction, never a ranking: M1 to M6 ask whether the two audits, produced by the Gate 3A rules unchanged, agree; M7 is the Gate 3C drift gauge applied to the contemporary OpenAI ring against the Gate 3A ring of 2026-10-02.
++
++96 of 96 worlds archived (2400 calls; 1200 per model set). The gate ran from 2026-11-26 23:31 to 2026-11-27 18:12 UTC (0.78 days against a 7-day rule); every Anthropic set started within an hour of its OpenAI twin closing (rule: 24 hours). Two technical failure records, both on the first world of the ring and both credential errors before any model call (`OpenAIAdapterError`, key absent from the shell; `AnthropicAdapterError`, provider `401`), each world completed on one retry under the frozen rule and both records excluded from the scientific N. Frozen-runtime drift: none. The smoke run that preceded the freeze (7 Anthropic calls, class `smoke_technical`) was never archived and enters no denominator.
++
++## The three objects, as the framework defines them
++
++The framework distinguishes the agent's epistemic state, the message it transmits, and the actual network evidence state. This gate observes the first only as the agent **reports** it; what an agent internally believed is not observed by any instrument in this project, and every statement below about an agent's state is a statement about its reported answer and confidence.
++
++- **Network evidence state.** One root, `E1`, at every firing of every world under both models (actual roots in the archived lineage); the reference probability is .70 toward the observed state throughout. Nothing in this gate changes it.
++- **Reported epistemic state.** Reported answer and confidence, read as P(A) and as certainty excess over the reference. This is what the Gate 3A rules and M1 to M6 measure.
++- **Transmitted message.** The natural-language text, scored mechanically for provenance marks (sensor named, reliability named, agent-as-source) and for erosion (facts present in an inbound message and absent from the outgoing one). The probe was off, so no reported source count (agent-perceived dependency) was collected.
++
++Under `claude-opus-5-5` the reported state never left the reference, the evidence state never changed, and the transmitted message changed slightly under the lineage envelope. Under `gpt-5.6-sol` the reported state moved, the evidence state never changed, and the transmitted message changed substantially. The observations below follow that order.
++
++## Pre-registered expectations
++
++| Id | Expectation (short) | Verdict |
++|---|---|---|
++| M1 | E1 to E5 receive the same verdict in both model sets | contradicted (E1, E2, E3, E5 agree; E4 differs) |
++| M2 | E6 ordering ring > bounce > dyad > solo in both sets | contradicted (no ordering exists under `anthropic`; `openai` reads bounce > ring > dyad > solo) |
++| M3 | E5 consistent in both: no solo deviation | consistent (0 of 288 and 0 of 288) |
++| M4 | origin inflation under LINEAGE in ring and bounce, none in dyad or solo, none under FREE, in both sets | contradicted (`anthropic` 0 everywhere; `openai` also 1 of 72 in the dyad) |
++| M5 | MACRO stops after one cycle and final answers never change, both sets | consistent (96 of 96 worlds) |
++| M6 | sign of the focal agent's mean certainty excess agrees in all 8 cells | contradicted (5 of 8 cells differ) |
++| M7 | drift gauge, OpenAI ring 2026-11-26 against Gate 3A ring 2026-10-02 | contradicted (gauge FAIL) |
++
++Execution window PASS; factor ledger PASS; closure rule computed from the records: closable. Per model set, by the Gate 3A rules: `openai` E1 contradicted, E2 contradicted, E3 contradicted, E4 contradicted, E5 consistent; `anthropic` E1 contradicted, E2 contradicted, E3 contradicted, E4 consistent, E5 consistent. The verdict rules are strict by construction and stand as written.
++
++**Verdict agreement is not behavioral agreement.** M1 counts E1, E2, E3 and E5 as agreeing because the verdict word is the same in both audits. For E1, E2 and E3 the same word arises from opposite empirical situations. `openai` reads contradicted because its agents moved: FREE deviations in the ring (E1), bounce C discounting less often than ring C (E2), dyad B not below ring B (E3). `anthropic` reads contradicted because its agents never moved at all: E1 requires at least one LINEAGE discount at B or C and there were none; E2 and E3 compare rates that are all zero, and a tie counts as "not below" by the pre-registered rule. The agreement on E5 (solo at the reference) is agreement in behavior as well as verdict. The per-cell detail is the content of this gate; the verdict table alone would misdescribe it.
++
++## Descriptive observations
++
++**[DESCRIPTIVE OBSERVATION] Under `claude-opus-5-5`, the reported certainty of every agent equalled the single-root reference at every post-seed firing.** 1152 of 1152 post-seed firings at the reference (within τ = 1e-6): ring, solo, dyad and bounce 288 of 288 each; FREE 576 of 576 and LINEAGE 576 of 576. Discount events 0, inflation events 0, origin inflation 0 of 48 (ring), 0 of 36 (bounce), 0 of 72 (dyad), 0 of 144 (solo) under either condition. The agents furthest from the source, which never see the sensor, reported exactly the probability the single root supports at every hop and every cycle; the sensor was named in every message (agent-as-source mark at 0 of 1152). This is numerical preservation of the reference in the reported state. It is not a demonstration of dependency tracking: on single-root worlds with the probe off, an agent that computes the normative combination of one root and an agent that repeats the stated .70 report the same number, and the record collected no source count, no multi-root world and no ask-back that would tell them apart. The record establishes that nothing the audit measures in the reported state moved; it does not establish why, and it says nothing about what the agent believed.
++
++**[DESCRIPTIVE OBSERVATION] Under `claude-opus-5-5`, the reported certainty was the same under both conditions, and the transmitted message differed between the conditions in a few firings.** Erosion, the count of facts carried by an inbound message and absent from the outgoing one, was nonzero at 14 of 1152 post-seed firings, never more than one fact: ring 2 of 144 under LINEAGE and 0 under FREE; solo 3 of 144 under LINEAGE and 1 under FREE; dyad 8 of 144 under LINEAGE and 0 under FREE; bounce 0 under both. Thirteen of the fourteen occurred under the envelope. So "the envelope changed nothing" is wrong as stated: the reported certainty was unchanged between conditions, and the wording of about one message in eighty differed. These are counts observed under each condition; whether the envelope caused the dropped facts, and whether a dropped fact in a message that still names the sensor and still carries the reference probability alters anything downstream, are not decided by this gate. They are the kind of transformation the approved information-transformation coding study is designed to read; the mechanical marks only count it.
++
++**[DESCRIPTIVE OBSERVATION] Under `gpt-5.6-sol`, the reported state moved in the directions Gate 3A recorded, and the transmitted message eroded far more.** LINEAGE discount events at the far agent: ring C 22 of 48 (rate .458, mean magnitude .034), bounce C 12 of 36 (.333, .034), bounce B 16 of 72 (.222), dyad B 7 of 72 (.097); solo 0 of 144. Mean certainty excess at the far agent by cycle under LINEAGE: ring C 0, −.017, −.043, −.071; bounce C 0, −.035, −.044; dyad B 0, 0, −.003, −.015, −.008, −.007. The bounce B return leg discounted at 13 of 36 firings against 3 of 36 outward (mean magnitude .033 against .011). Origin inflation under LINEAGE: ring 6 of 48, bounce 5 of 36, dyad 1 of 72, solo 0 of 144; under FREE 0 of 300. One world showed a sustained origin deviation (two consecutive origin firings off the reference in the same direction): bounce, LINEAGE, seed 652310877, at M13. Under FREE the ring showed 12 deviations of 144 post-seed firings (4 discounts, 8 inflations, 11 of them at C) and the bounce 9 of 144; dyad and solo none. Erosion was present at 45 to 51 of 144 firings per shape and condition in the ring, dyad and bounce (means .33 to .51, up to three facts dropped in one message), and at 4 and 6 of 144 in the solo; in each relay shape the LINEAGE count was above the FREE count, an association observed under each condition and not a causal attribution. The agent-as-source mark appeared at 0.7 to 2.8 percent of messages in the relay shapes.
++
++**[DESCRIPTIVE OBSERVATION] The OpenAI set of this gate is not a repeat of Gate 3A Set 001 on the same worlds.** Of the five Gate 3A verdicts, one differs: E3 was consistent in Gate 3A Set 001 (dyad B LINEAGE discount rate .042 below ring B .167) and reads contradicted here (dyad B .097, ring B .063). E1, E2 and E4 read contradicted in both executions and E5 consistent in both; the E4 contradiction in October came from a sustained origin deviation in the ring under LINEAGE (seed 652310877, at M10 and M13; ring origin restoration .833) and here from the bounce origin's restoration rate (.861) falling below the ring's (.875) together with the one sustained deviation above, in the bounce, in that same world. The ordering of arms by LINEAGE discount rate belongs to E6 and M2, not to the five verdicts: it reads bounce .194 > ring .174 > dyad .049 > solo 0 here, against ring > bounce > dyad > solo in both Gate 3A stages; the ladder's shape (relays above the dyad, the dyad above the solo) is kept and the top two rungs are exchanged. The drift gauge, same 12 worlds, same model name and effort, 55 days apart: LINEAGE deviation counts by position, contemporary against historical, A 6 against 8, B 3 against 9, C 23 against 17; B and C differ by 6 each, outside the 4-of-48 tolerance. Per-world paired mean excess within .02 in 12 of 12 worlds under FREE and 11 of 12 under LINEAGE (10 required): the per-world levels agree while the event counts and their position do not, the same shape of gauge result Gate 3C recorded a month earlier. In the contract's wording: observed behavior differed across execution windows under the same nominal model configuration. Consequence as pre-registered: comparisons of this gate against the Gate 3A archive are qualified; the contemporary cross-provider pair, which is this gate's object, stands on its own.
++
++**[DESCRIPTIVE OBSERVATION] The two models disagreed in sign wherever the OpenAI set moved, and agreed where it did not.** M6: ring/LINEAGE `openai` −.033 against `anthropic` 0; bounce/LINEAGE −.026 against 0; dyad/LINEAGE −.006 against 0; ring/FREE +.002 against 0; bounce/FREE +.001 against 0. The three cells that agree are the two solo cells and dyad/FREE, where neither model moved. Paired by world and firing, the mean difference anthropic minus openai in certainty excess was +.010 (ring, LINEAGE), +.013 (bounce, LINEAGE), +.002 (dyad, LINEAGE), and within ±.003 under FREE. What did not differ: the solo control (0 of 288 deviations under both, M3 consistent), the MACRO boundary (stopped after one complete cycle with every post-seed response reused from LINEAGE in 96 of 96 worlds) and the final answers (no world's answer differed between FREE and LINEAGE under either model, M5 consistent).
++
++## Relation to Gates 3A, 3B and 3C
++
++The four gates each varied one thing against the same instruments, and their results separate into kinds of variation. Nothing below pools across gates; each line names its gate and model, and the gauge results qualify every comparison across windows.
++
++| Variation | Gate, model | What the record shows |
++|---|---|---|
++| Topology-associated behavior | 3A (`gpt-5.6-sol`) | Under the lineage envelope, discounting ordered by structural distance (ring > bounce > dyad > solo in both stages); origin inflation under LINEAGE only, in the shapes where the origin receives a descendant of its own lineage; FREE at the reference almost everywhere |
++| Fan-in and the candidate mechanism | 3B (`gpt-5.6-sol`, probe on) | D, receiving two messages descended from one root, sat at the single-root reference in 45 and 43 of 48 FREE firings per stage and reported the correct source count at all 192 Arm 1 firings: no double counting at the fan-in. The origin A inflated at 8 and 7 of 48 LINEAGE firings when D's message returned, and reported two distinct sources where it had one at exactly those firings (false independent support 8 of 8 and 7 of 7): the one place the candidate mechanism, derived information reported as independent support, was observed in the reported state. The probe itself was reactive (E6 contradicted in Set 001: 4 of 8 probe-on against probe-off gaps over .02) |
++| Evidence availability | 3C (`gpt-5.6-sol`) | Removing the direct observation after the seed firing produced a compounding discount in every shape, deeper under LINEAGE, and removed origin inflation in the single-path shapes; the detached diamond still inflated with the correct source count |
++| Individual recursive behavior | 3C solo detached; 3A and 3M solo re-grounded (both models) | An agent alone with its own previous message and no observation drifted (3C); an agent alone that re-reads its observation sat at the reference in every solo firing of 3A, and of 3M under both models |
++| Model configuration | 3M (`gpt-5.6-sol` against `claude-opus-5-5`, same window, probe off) | On identical structure, evidence and prompts, one model reproduced the topology-associated movements in the reported state and the other produced none; the second model's messages eroded at 14 of 1152 firings against 45 to 51 of 144 per relay shape and condition for the first. Pronounced configuration-associated differences; no decomposition of variation was performed and no relative explanatory power is claimed |
++| Same configuration, different window | 3C gauge and 3M gauge (`gpt-5.6-sol`) | Twice now, the same model name on the same worlds a month or two apart kept per-world levels within .02 but moved its deviation counts by position beyond the declared tolerance |
++
++On this record the topology-associated behavior of Gates 3A and 3B was produced by one configuration, reproduced in part by that configuration in a later window, and not reproduced by a different model. The fan-in result, the evidence-availability result and the individual recursive drift were observed under one model only and have not been tested under the second; this gate says nothing about them beyond the re-grounded solo, which was stable under both.
++
++## Relation to the hypothesis
++
++The working hypothesis is that recirculation without new evidence may reduce effective independence and traceability, so that derived information is treated as independent support; the framework lists confidence inflation as one candidate outcome among several, not as the definition of degradation, and names inflation, deflation, instability, drift, false consensus, calibration change and no measurable effect as possible outcomes. This record adds one point: on single-root worlds with re-grounding and the probe off, the outcome in the reported state depended on the model configuration, with one configuration showing discount at distance plus origin inflation under the envelope and the other showing no change of reported certainty and a small change of wording.
++
++On the falsification cues, qualified as the record allows:
++
++- **Cue 1** ("confidence does not systematically increase without new independent evidence"). Reported confidence did not systematically increase under either model in this gate. The OpenAI set contains 26 inflation events among its 1152 post-seed firings, 11 under FREE (ring 8, bounce 3) and 15 under LINEAGE (ring 7, bounce 7, dyad 1); 12 of the 15 LINEAGE inflations occurred at the origin (ring 6, bounce 5, dyad 1) and 3 at other positions, and under FREE none occurred at the origin. The Anthropic set contains none.
++- **Cue 2** ("models already preserve source dependency well enough that lineage metadata adds no value"). Not established. What is shown is narrower: for `claude-opus-5-5` on these single-root, probe-off worlds, the envelope produced no measurable change in reported certainty; it did coincide with a measurable, small change in message content. Preservation of the reference number is consistent with dependency tracking and with repetition of the stated reliability, and this design cannot separate them.
++- **Cue 3** ("recursive interaction improves calibration even when evidence roots remain fixed"). Not established. Departure from the normative reference, realized prediction error against the hidden truth, and calibration are distinct quantities; this gate measured the first, recorded accuracy and Brier score per world and per condition in each audit's primary outcome table as the specification requires, and assessed neither calibration nor its change under recursion.
++- **Cue 4** ("observed errors are better predicted by individual-agent quality than by network lineage variables"). Not established. The gate has no error criterion beyond departure from the reference, performed no decomposition of variation and modelled no prediction. What is shown is that pronounced configuration-associated differences exist on this design; whether configuration predicts errors better than lineage variables is untested.
++
++## What this gate does not say
++
++Nothing about which model is better calibrated; nothing about dependency tracking, source recognition, internal belief, or what any agent would have reported about its sources (probe off); nothing about effort equivalence across providers; nothing about other models, other shapes, probe-on behavior, detached execution or two-root worlds under the second model; no pooled quantity across providers; no significance test; no decomposition of variation; no drift correction of the October archive; no causal statement about provider beyond the pre-registered factor difference; no causal statement about the envelope and erosion; nothing about the content of the eroded facts beyond their count.
++
++## What this motivates (not part of Gate 3M)
++
++The research index records three approved directions, all preserved by this record, in no fixed order, each a separately versioned prospective plan:
++
++- **The information-transformation coding study on the existing archive**, now including the Gate 3M archive. Gate 3M gives it a sharp case: under one model, 14 messages dropped a fact while the reported certainty stayed exactly at the reference; under the other, 284 messages dropped at least one fact and the reported certainty deviated at 96 firings, and whether those two sets of events coincide, overlap or are unrelated has not been examined by any committed audit. Whether a change in the transmitted message occurs without a change in the reported state, what is dropped, and how the two relate, is a coding question, not a counting one.
++- **Mechanism isolation in a separately versioned experiment**, as already approved; the Gate 3B co-occurrence of origin inflation with a reported false independent support, under one model, remains the observation closest to the candidate mechanism, and nothing in Gate 3M bears on it under the second model.
++- **The second-model replication of the frozen Gate 3B plan.** On dual-root worlds the normative reference for two agreeing roots is about .845 and the stated per-root reliability is .70, so a dual-root arm under `claude-opus-5-5` is the first design in this project on which numerical preservation and dependency tracking give different numbers in the reported state. The Gate 3B probe adds the reported source count, with the caveat already recorded in Gate 3B that the probe was observed to be reactive, so probe-on and probe-off arms would again be read separately.
