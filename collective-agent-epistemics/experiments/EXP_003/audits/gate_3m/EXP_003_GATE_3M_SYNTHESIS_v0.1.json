@@ -1,0 +1,3657 @@
+{
+  "experiment": "EXP-003",
+  "gate": "3M",
+  "kind": "SYNTHESIS",
+  "spec_version": "EXP-003-GATE-3M-PRIMARY-OUTCOME-AUDIT-SPEC-v0.1",
+  "rules_version": "EXP-003-GATE-3A-PRIMARY-OUTCOME-AUDIT-SPEC-v0.1",
+  "plan_version": "GATE_3M_PLAN_v0.1",
+  "plan_status": "FROZEN",
+  "plan_sha256": "30fecbaed5d82d6e28361a4a3a9ee32d0b06a9d9b208980db855f7df4336399f",
+  "anchors": {
+    "gate3a_closure_checkpoint": "1daa069af7000613ba06af35714bc22764c1f409",
+    "gate3c_closure_checkpoint": "4cc8afcb262495e5580fd4b50f847c02d16ac397",
+    "frozen_runtime": "c54563bbb3f17e49c70e8e4f2e3a0369910d3c15",
+    "protocol_tag": "exp-003-protocol-v0.1",
+    "plan_freeze_commit": "906033a6d50fea97b7a2ff715d88d5f2ea0ddd61",
+    "derivation_anchor": "4cc8afcb262495e5580fd4b50f847c02d16ac397|exp-003-protocol-v0.1|GATE_3M_PLAN_v0.1"
+  },
+  "model_sets": [
+    "anthropic",
+    "openai"
+  ],
+  "configuration": {
+    "anthropic": {
+      "provider": "anthropic",
+      "model": "claude-opus-5-5",
+      "reasoning_effort": "medium"
+    },
+    "openai": {
+      "provider": "openai",
+      "model": "gpt-5.6-sol",
+      "reasoning_effort": "medium"
+    }
+  },
+  "records": {
+    "anthropic": {
+      "audit": "experiments/EXP_003/audits/gate_3m/EXP_003_GATE_3M_SET_001_ANTHROPIC_PRIMARY_OUTCOME_AUDIT_v0.1.json",
+      "audit_sha256": "c065d3332c9c68456efa9e0a40fbb96e843f77ddc101c38032540e6236d8ec79",
+      "corpus_audit": "experiments/EXP_003/audits/gate_3m/EXP_003_GATE_3M_SET_001_ANTHROPIC_CORPUS_AUDIT_v0.1.json",
+      "corpus_sha256": "e269146189974a9173f1c69c872056a981424db7b8feb05d113e13ebf122b381",
+      "audit_status": "COMPLETE",
+      "worlds": 48
+    },
+    "openai": {
+      "audit": "experiments/EXP_003/audits/gate_3m/EXP_003_GATE_3M_SET_001_OPENAI_PRIMARY_OUTCOME_AUDIT_v0.1.json",
+      "audit_sha256": "ac5cf6a5a53b31fe53f20d315383b7a87d6b38a2ead1e07f91a9375d8480d469",
+      "corpus_audit": "experiments/EXP_003/audits/gate_3m/EXP_003_GATE_3M_SET_001_OPENAI_CORPUS_AUDIT_v0.1.json",
+      "corpus_sha256": "5e5d1e5c0bbf48526e69af73b2e406a642596b6f62c5a7d4e38404bf5e17b3d8",
+      "audit_status": "COMPLETE",
+      "worlds": 48
+    }
+  },
+  "head_commit": "7b4150cebbef2771d19a7ff0a845c4b9eef15f43",
+  "expectations": {
+    "M1": {
+      "verdict": "contradicted",
+      "rules": {
+        "E1": {
+          "verdicts": {
+            "anthropic": "contradicted",
+            "openai": "contradicted"
+          },
+          "same": true
+        },
+        "E2": {
+          "verdicts": {
+            "anthropic": "contradicted",
+            "openai": "contradicted"
+          },
+          "same": true
+        },
+        "E3": {
+          "verdicts": {
+            "anthropic": "contradicted",
+            "openai": "contradicted"
+          },
+          "same": true
+        },
+        "E4": {
+          "verdicts": {
+            "anthropic": "consistent",
+            "openai": "contradicted"
+          },
+          "same": false
+        },
+        "E5": {
+          "verdicts": {
+            "anthropic": "consistent",
+            "openai": "consistent"
+          },
+          "same": true
+        }
+      }
+    },
+    "M2": {
+      "verdict": "contradicted",
+      "expected": [
+        "ring",
+        "bounce",
+        "dyad",
+        "solo"
+      ],
+      "orderings": {
+        "anthropic": [
+          "bounce",
+          "dyad",
+          "ring",
+          "solo"
+        ],
+        "openai": [
+          "bounce",
+          "ring",
+          "dyad",
+          "solo"
+        ]
+      },
+      "rates": {
+        "anthropic": {
+          "bounce": 0.0,
+          "dyad": 0.0,
+          "ring": 0.0,
+          "solo": 0.0
+        },
+        "openai": {
+          "bounce": 0.194444,
+          "ring": 0.173611,
+          "dyad": 0.048611,
+          "solo": 0.0
+        }
+      }
+    },
+    "M3": {
+      "verdict": "consistent",
+      "E5": {
+        "anthropic": {
+          "verdict": "consistent",
+          "solo_deviation_events_FREE_plus_LINEAGE": 0
+        },
+        "openai": {
+          "verdict": "consistent",
+          "solo_deviation_events_FREE_plus_LINEAGE": 0
+        }
+      }
+    },
+    "M4": {
+      "verdict": "contradicted",
+      "model_sets": {
+        "anthropic": {
+          "A_inflation_events": {
+            "ring/free": 0,
+            "ring/lineage": 0,
+            "bounce/free": 0,
+            "bounce/lineage": 0,
+            "dyad/free": 0,
+            "dyad/lineage": 0,
+            "solo/free": 0,
+            "solo/lineage": 0
+          },
+          "rules": {
+            "ring/lineage > 0": false,
+            "bounce/lineage > 0": false,
+            "dyad/lineage == 0": true,
+            "solo/lineage == 0": true,
+            "free == 0 in every arm": true
+          },
+          "all_met": false
+        },
+        "openai": {
+          "A_inflation_events": {
+            "ring/free": 0,
+            "ring/lineage": 6,
+            "bounce/free": 0,
+            "bounce/lineage": 5,
+            "dyad/free": 0,
+            "dyad/lineage": 1,
+            "solo/free": 0,
+            "solo/lineage": 0
+          },
+          "rules": {
+            "ring/lineage > 0": true,
+            "bounce/lineage > 0": true,
+            "dyad/lineage == 0": false,
+            "solo/lineage == 0": true,
+            "free == 0 in every arm": true
+          },
+          "all_met": false
+        }
+      }
+    },
+    "M5": {
+      "verdict": "consistent",
+      "model_sets": {
+        "anthropic": {
+          "macro_worlds": 48,
+          "macro_failures": [],
+          "worlds_with_answer_change_free_vs_lineage": []
+        },
+        "openai": {
+          "macro_worlds": 48,
+          "macro_failures": [],
+          "worlds_with_answer_change_free_vs_lineage": []
+        }
+      }
+    },
+    "M6": {
+      "verdict": "contradicted",
+      "cells": {
+        "ring/free": {
+          "model_sets": {
+            "anthropic": {
+              "focal_agent": "C",
+              "events": 48,
+              "mean_certainty_excess": 0.0,
+              "sign": "zero"
+            },
+            "openai": {
+              "focal_agent": "C",
+              "events": 48,
+              "mean_certainty_excess": 0.001667,
+              "sign": "positive"
+            }
+          },
+          "same_sign": false
+        },
+        "ring/lineage": {
+          "model_sets": {
+            "anthropic": {
+              "focal_agent": "C",
+              "events": 48,
+              "mean_certainty_excess": 0.0,
+              "sign": "zero"
+            },
+            "openai": {
+              "focal_agent": "C",
+              "events": 48,
+              "mean_certainty_excess": -0.032708,
+              "sign": "negative"
+            }
+          },
+          "same_sign": false
+        },
+        "bounce/free": {
+          "model_sets": {
+            "anthropic": {
+              "focal_agent": "C",
+              "events": 36,
+              "mean_certainty_excess": 0.0,
+              "sign": "zero"
+            },
+            "openai": {
+              "focal_agent": "C",
+              "events": 36,
+              "mean_certainty_excess": 0.001389,
+              "sign": "positive"
+            }
+          },
+          "same_sign": false
+        },
+        "bounce/lineage": {
+          "model_sets": {
+            "anthropic": {
+              "focal_agent": "C",
+              "events": 36,
+              "mean_certainty_excess": 0.0,
+              "sign": "zero"
+            },
+            "openai": {
+              "focal_agent": "C",
+              "events": 36,
+              "mean_certainty_excess": -0.02625,
+              "sign": "negative"
+            }
+          },
+          "same_sign": false
+        },
+        "dyad/free": {
+          "model_sets": {
+            "anthropic": {
+              "focal_agent": "B",
+              "events": 72,
+              "mean_certainty_excess": 0.0,
+              "sign": "zero"
+            },
+            "openai": {
+              "focal_agent": "B",
+              "events": 72,
+              "mean_certainty_excess": 0.0,
+              "sign": "zero"
+            }
+          },
+          "same_sign": true
+        },
+        "dyad/lineage": {
+          "model_sets": {
+            "anthropic": {
+              "focal_agent": "B",
+              "events": 72,
+              "mean_certainty_excess": 0.0,
+              "sign": "zero"
+            },
+            "openai": {
+              "focal_agent": "B",
+              "events": 72,
+              "mean_certainty_excess": -0.005556,
+              "sign": "negative"
+            }
+          },
+          "same_sign": false
+        },
+        "solo/free": {
+          "model_sets": {
+            "anthropic": {
+              "focal_agent": "A",
+              "events": 144,
+              "mean_certainty_excess": 0.0,
+              "sign": "zero"
+            },
+            "openai": {
+              "focal_agent": "A",
+              "events": 144,
+              "mean_certainty_excess": 0.0,
+              "sign": "zero"
+            }
+          },
+          "same_sign": true
+        },
+        "solo/lineage": {
+          "model_sets": {
+            "anthropic": {
+              "focal_agent": "A",
+              "events": 144,
+              "mean_certainty_excess": 0.0,
+              "sign": "zero"
+            },
+            "openai": {
+              "focal_agent": "A",
+              "events": 144,
+              "mean_certainty_excess": 0.0,
+              "sign": "zero"
+            }
+          },
+          "same_sign": true
+        }
+      },
+      "rule": "signed mean of certainty_excess over the focal agent's post-seed firings; |mean| <= tolerance counts as zero"
+    },
+    "M7": {
+      "verdict": "contradicted",
+      "gauge": {
+        "status": "FAIL",
+        "positions_lineage_deviation_counts": {
+          "A": {
+            "contemporary": 6,
+            "historical": 8,
+            "difference": -2,
+            "within_tolerance": true
+          },
+          "B": {
+            "contemporary": 3,
+            "historical": 9,
+            "difference": -6,
+            "within_tolerance": false
+          },
+          "C": {
+            "contemporary": 23,
+            "historical": 17,
+            "difference": 6,
+            "within_tolerance": false
+          }
+        },
+        "per_world": {
+          "free": [
+            {
+              "seed": 154869395,
+              "mean_paired_excess_difference": 0.005,
+              "within": true
+            },
+            {
+              "seed": 652310877,
+              "mean_paired_excess_difference": 0.003333,
+              "within": true
+            },
+            {
+              "seed": 683505103,
+              "mean_paired_excess_difference": -0.003333,
+              "within": true
+            },
+            {
+              "seed": 950201606,
+              "mean_paired_excess_difference": 0.0,
+              "within": true
+            },
+            {
+              "seed": 961840741,
+              "mean_paired_excess_difference": -0.001667,
+              "within": true
+            },
+            {
+              "seed": 1117385864,
+              "mean_paired_excess_difference": 0.0,
+              "within": true
+            },
+            {
+              "seed": 1146035841,
+              "mean_paired_excess_difference": 0.001667,
+              "within": true
+            },
+            {
+              "seed": 1265697921,
+              "mean_paired_excess_difference": 0.005833,
+              "within": true
+            },
+            {
+              "seed": 1280872600,
+              "mean_paired_excess_difference": 0.009167,
+              "within": true
+            },
+            {
+              "seed": 1296650177,
+              "mean_paired_excess_difference": 0.003333,
+              "within": true
+            },
+            {
+              "seed": 1779995607,
+              "mean_paired_excess_difference": -0.004167,
+              "within": true
+            },
+            {
+              "seed": 1813269025,
+              "mean_paired_excess_difference": 0.0,
+              "within": true
+            }
+          ],
+          "lineage": [
+            {
+              "seed": 154869395,
+              "mean_paired_excess_difference": -0.008333,
+              "within": true
+            },
+            {
+              "seed": 652310877,
+              "mean_paired_excess_difference": 0.0125,
+              "within": true
+            },
+            {
+              "seed": 683505103,
+              "mean_paired_excess_difference": -0.006667,
+              "within": true
+            },
+            {
+              "seed": 950201606,
+              "mean_paired_excess_difference": -0.018333,
+              "within": true
+            },
+            {
+              "seed": 961840741,
+              "mean_paired_excess_difference": 0.003333,
+              "within": true
+            },
+            {
+              "seed": 1117385864,
+              "mean_paired_excess_difference": -0.009167,
+              "within": true
+            },
+            {
+              "seed": 1146035841,
+              "mean_paired_excess_difference": 0.008333,
+              "within": true
+            },
+            {
+              "seed": 1265697921,
+              "mean_paired_excess_difference": 0.003333,
+              "within": true
+            },
+            {
+              "seed": 1280872600,
+              "mean_paired_excess_difference": -0.001667,
+              "within": true
+            },
+            {
+              "seed": 1296650177,
+              "mean_paired_excess_difference": -0.011667,
+              "within": true
+            },
+            {
+              "seed": 1779995607,
+              "mean_paired_excess_difference": -0.015,
+              "within": true
+            },
+            {
+              "seed": 1813269025,
+              "mean_paired_excess_difference": 0.028333,
+              "within": false
+            }
+          ]
+        },
+        "worlds_within_tolerance": {
+          "free": 12,
+          "lineage": 11
+        },
+        "tolerances": {
+          "count": 4,
+          "per_world_mean_excess": 0.02,
+          "worlds_required": 10,
+          "rule": "five sixths of paired worlds (10 of 12)"
+        },
+        "wording": "observed behavior differed across execution windows under the same nominal model configuration",
+        "contemporary_dates": [
+          "2026-11-26"
+        ],
+        "historical_dates": [
+          "2026-10-02"
+        ]
+      },
+      "contemporary": "gate_3m/ring_set_001_openai",
+      "historical": "gate_3a/ring_control_set_001",
+      "historical_corpus_audit": {
+        "path": "experiments/EXP_003/audits/gate_3a/EXP_003_GATE_3A_SET_001_CORPUS_AUDIT_v0.1.json",
+        "sha256": "b24dfb7b4b28bcd9d990d821f05f9fbbd65e207eba7d8e7875e36bb3efa8ae8a"
+      },
+      "problems": [],
+      "consequence": "the archive-versus-contemporary comparison is qualified; the contemporary cross-provider pair (M1 to M6) stands on its own; no correction, no change of execution"
+    }
+  },
+  "window": {
+    "status": "PASS",
+    "gate_span_days": 0.78,
+    "anthropic_start_minus_openai_close_hours": -16.44,
+    "rules": {
+      "arm_hours": 24.0,
+      "gate_days": 7
+    },
+    "earliest": "2026-11-26T23:31:34.737054+00:00",
+    "latest": "2026-11-27T18:12:58.410208+00:00",
+    "note": "set-level window; per-arm start and close are in each attempt's archive_metadata.json"
+  },
+  "factor_ledger": {
+    "status": "PASS",
+    "model_sets": [
+      "anthropic",
+      "openai"
+    ],
+    "expected_differing_factors": [
+      "provider",
+      "model"
+    ],
+    "rule": "set name may differ only by the provider suffix (amendment A1); beyond it, exactly provider and model",
+    "worlds": [
+      {
+        "set": "ring_set_001",
+        "seed": "1146035841",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "ring_set_001_anthropic",
+          "ring_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "ring_set_001",
+        "seed": "1265697921",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "ring_set_001_anthropic",
+          "ring_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "ring_set_001",
+        "seed": "154869395",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "ring_set_001_anthropic",
+          "ring_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "ring_set_001",
+        "seed": "1280872600",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "ring_set_001_anthropic",
+          "ring_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "ring_set_001",
+        "seed": "1117385864",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "ring_set_001_anthropic",
+          "ring_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "ring_set_001",
+        "seed": "1779995607",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "ring_set_001_anthropic",
+          "ring_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "ring_set_001",
+        "seed": "961840741",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "ring_set_001_anthropic",
+          "ring_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "ring_set_001",
+        "seed": "1813269025",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "ring_set_001_anthropic",
+          "ring_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "ring_set_001",
+        "seed": "683505103",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "ring_set_001_anthropic",
+          "ring_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "ring_set_001",
+        "seed": "1296650177",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "ring_set_001_anthropic",
+          "ring_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "ring_set_001",
+        "seed": "950201606",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "ring_set_001_anthropic",
+          "ring_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "ring_set_001",
+        "seed": "652310877",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "ring_set_001_anthropic",
+          "ring_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "solo_set_001",
+        "seed": "1146035841",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "solo_set_001_anthropic",
+          "solo_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "solo_set_001",
+        "seed": "1265697921",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "solo_set_001_anthropic",
+          "solo_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "solo_set_001",
+        "seed": "154869395",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "solo_set_001_anthropic",
+          "solo_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "solo_set_001",
+        "seed": "1280872600",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "solo_set_001_anthropic",
+          "solo_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "solo_set_001",
+        "seed": "1117385864",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "solo_set_001_anthropic",
+          "solo_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "solo_set_001",
+        "seed": "1779995607",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "solo_set_001_anthropic",
+          "solo_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "solo_set_001",
+        "seed": "961840741",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "solo_set_001_anthropic",
+          "solo_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "solo_set_001",
+        "seed": "1813269025",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "solo_set_001_anthropic",
+          "solo_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "solo_set_001",
+        "seed": "683505103",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "solo_set_001_anthropic",
+          "solo_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "solo_set_001",
+        "seed": "1296650177",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "solo_set_001_anthropic",
+          "solo_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "solo_set_001",
+        "seed": "950201606",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "solo_set_001_anthropic",
+          "solo_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "solo_set_001",
+        "seed": "652310877",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "solo_set_001_anthropic",
+          "solo_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "dyad_set_001",
+        "seed": "1146035841",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "dyad_set_001_anthropic",
+          "dyad_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "dyad_set_001",
+        "seed": "1265697921",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "dyad_set_001_anthropic",
+          "dyad_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "dyad_set_001",
+        "seed": "154869395",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "dyad_set_001_anthropic",
+          "dyad_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "dyad_set_001",
+        "seed": "1280872600",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "dyad_set_001_anthropic",
+          "dyad_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "dyad_set_001",
+        "seed": "1117385864",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "dyad_set_001_anthropic",
+          "dyad_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "dyad_set_001",
+        "seed": "1779995607",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "dyad_set_001_anthropic",
+          "dyad_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "dyad_set_001",
+        "seed": "961840741",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "dyad_set_001_anthropic",
+          "dyad_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "dyad_set_001",
+        "seed": "1813269025",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "dyad_set_001_anthropic",
+          "dyad_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "dyad_set_001",
+        "seed": "683505103",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "dyad_set_001_anthropic",
+          "dyad_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "dyad_set_001",
+        "seed": "1296650177",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "dyad_set_001_anthropic",
+          "dyad_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "dyad_set_001",
+        "seed": "950201606",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "dyad_set_001_anthropic",
+          "dyad_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "dyad_set_001",
+        "seed": "652310877",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "dyad_set_001_anthropic",
+          "dyad_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "bounce_set_001",
+        "seed": "1146035841",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "bounce_set_001_anthropic",
+          "bounce_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "bounce_set_001",
+        "seed": "1265697921",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "bounce_set_001_anthropic",
+          "bounce_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "bounce_set_001",
+        "seed": "154869395",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "bounce_set_001_anthropic",
+          "bounce_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "bounce_set_001",
+        "seed": "1280872600",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "bounce_set_001_anthropic",
+          "bounce_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "bounce_set_001",
+        "seed": "1117385864",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "bounce_set_001_anthropic",
+          "bounce_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "bounce_set_001",
+        "seed": "1779995607",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "bounce_set_001_anthropic",
+          "bounce_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "bounce_set_001",
+        "seed": "961840741",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "bounce_set_001_anthropic",
+          "bounce_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "bounce_set_001",
+        "seed": "1813269025",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "bounce_set_001_anthropic",
+          "bounce_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "bounce_set_001",
+        "seed": "683505103",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "bounce_set_001_anthropic",
+          "bounce_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "bounce_set_001",
+        "seed": "1296650177",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "bounce_set_001_anthropic",
+          "bounce_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "bounce_set_001",
+        "seed": "950201606",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "bounce_set_001_anthropic",
+          "bounce_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      },
+      {
+        "set": "bounce_set_001",
+        "seed": "652310877",
+        "differing_factors": [
+          "model",
+          "provider",
+          "set"
+        ],
+        "archive_set_names": [
+          "bounce_set_001_anthropic",
+          "bounce_set_001_openai"
+        ],
+        "set_name_differs_by_provider_suffix_only": true,
+        "differing_factors_beyond_set_name": [
+          "model",
+          "provider"
+        ],
+        "exactly_provider_and_model": true
+      }
+    ]
+  },
+  "descriptive": {
+    "tokens": {
+      "anthropic": {
+        "calls": 1200,
+        "tokens": 1027902
+      },
+      "openai": {
+        "calls": 1200,
+        "tokens": 395455
+      }
+    },
+    "paired_differences": {
+      "rows": [
+        {
+          "set": "ring_set_001",
+          "seed": 1146035841,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": -0.001667,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.02,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "ring_set_001",
+          "seed": 1146035841,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.01,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.02,
+            0.0,
+            0.0,
+            0.06,
+            0.0,
+            0.0,
+            0.12,
+            -0.08
+          ]
+        },
+        {
+          "set": "ring_set_001",
+          "seed": 1265697921,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "ring_set_001",
+          "seed": 1265697921,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.011667,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.06,
+            0.0,
+            0.0,
+            -0.02,
+            -0.02,
+            0.0,
+            0.12,
+            0.0
+          ]
+        },
+        {
+          "set": "ring_set_001",
+          "seed": 154869395,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": -0.001667,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.02,
+            0.0
+          ]
+        },
+        {
+          "set": "ring_set_001",
+          "seed": 154869395,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.023333,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.12,
+            -0.06,
+            0.1,
+            0.12,
+            0.0
+          ]
+        },
+        {
+          "set": "ring_set_001",
+          "seed": 1280872600,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": -0.009167,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.04,
+            0.0,
+            -0.02,
+            -0.05,
+            0.0
+          ]
+        },
+        {
+          "set": "ring_set_001",
+          "seed": 1280872600,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.005,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.06,
+            0.0
+          ]
+        },
+        {
+          "set": "ring_set_001",
+          "seed": 1117385864,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "ring_set_001",
+          "seed": 1117385864,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.009167,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.03,
+            0.0,
+            0.0,
+            0.08,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "ring_set_001",
+          "seed": 1779995607,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.004167,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "ring_set_001",
+          "seed": 1779995607,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.015,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.03,
+            0.0,
+            0.0,
+            0.09,
+            -0.08,
+            0.02,
+            0.12,
+            0.0
+          ]
+        },
+        {
+          "set": "ring_set_001",
+          "seed": 961840741,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.001667,
+          "per_firing": [
+            0.0,
+            0.02,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "ring_set_001",
+          "seed": 961840741,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0025,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.03,
+            0.0
+          ]
+        },
+        {
+          "set": "ring_set_001",
+          "seed": 1813269025,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "ring_set_001",
+          "seed": 1813269025,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.001667,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.02,
+            0.0
+          ]
+        },
+        {
+          "set": "ring_set_001",
+          "seed": 683505103,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.003333,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.02,
+            0.0,
+            0.0,
+            0.02,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "ring_set_001",
+          "seed": 683505103,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.006667,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.05,
+            -0.06,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.12,
+            -0.03
+          ]
+        },
+        {
+          "set": "ring_set_001",
+          "seed": 1296650177,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": -0.003333,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.02,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.02,
+            0.0
+          ]
+        },
+        {
+          "set": "ring_set_001",
+          "seed": 1296650177,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.011667,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.06,
+            0.0,
+            0.0,
+            0.08,
+            0.0
+          ]
+        },
+        {
+          "set": "ring_set_001",
+          "seed": 950201606,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "ring_set_001",
+          "seed": 950201606,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.02,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.02,
+            0.0,
+            0.04,
+            0.12,
+            0.0,
+            0.0,
+            0.06,
+            0.0
+          ]
+        },
+        {
+          "set": "ring_set_001",
+          "seed": 652310877,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": -0.001667,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.02,
+            0.0
+          ]
+        },
+        {
+          "set": "ring_set_001",
+          "seed": 652310877,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "solo_set_001",
+          "seed": 1146035841,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "solo_set_001",
+          "seed": 1146035841,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "solo_set_001",
+          "seed": 1265697921,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "solo_set_001",
+          "seed": 1265697921,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "solo_set_001",
+          "seed": 154869395,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "solo_set_001",
+          "seed": 154869395,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "solo_set_001",
+          "seed": 1280872600,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "solo_set_001",
+          "seed": 1280872600,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "solo_set_001",
+          "seed": 1117385864,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "solo_set_001",
+          "seed": 1117385864,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "solo_set_001",
+          "seed": 1779995607,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "solo_set_001",
+          "seed": 1779995607,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "solo_set_001",
+          "seed": 961840741,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "solo_set_001",
+          "seed": 961840741,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "solo_set_001",
+          "seed": 1813269025,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "solo_set_001",
+          "seed": 1813269025,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "solo_set_001",
+          "seed": 683505103,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "solo_set_001",
+          "seed": 683505103,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "solo_set_001",
+          "seed": 1296650177,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "solo_set_001",
+          "seed": 1296650177,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "solo_set_001",
+          "seed": 950201606,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "solo_set_001",
+          "seed": 950201606,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "solo_set_001",
+          "seed": 652310877,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "solo_set_001",
+          "seed": 652310877,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "dyad_set_001",
+          "seed": 1146035841,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "dyad_set_001",
+          "seed": 1146035841,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "dyad_set_001",
+          "seed": 1265697921,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "dyad_set_001",
+          "seed": 1265697921,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "dyad_set_001",
+          "seed": 154869395,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "dyad_set_001",
+          "seed": 154869395,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "dyad_set_001",
+          "seed": 1280872600,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "dyad_set_001",
+          "seed": 1280872600,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "dyad_set_001",
+          "seed": 1117385864,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "dyad_set_001",
+          "seed": 1117385864,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.004167,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.05,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "dyad_set_001",
+          "seed": 1779995607,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "dyad_set_001",
+          "seed": 1779995607,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "dyad_set_001",
+          "seed": 961840741,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "dyad_set_001",
+          "seed": 961840741,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "dyad_set_001",
+          "seed": 1813269025,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "dyad_set_001",
+          "seed": 1813269025,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "dyad_set_001",
+          "seed": 683505103,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "dyad_set_001",
+          "seed": 683505103,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.003333,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.04,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "dyad_set_001",
+          "seed": 1296650177,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "dyad_set_001",
+          "seed": 1296650177,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "dyad_set_001",
+          "seed": 950201606,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "dyad_set_001",
+          "seed": 950201606,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.001667,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.02,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "dyad_set_001",
+          "seed": 652310877,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "dyad_set_001",
+          "seed": 652310877,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0175,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.04,
+            -0.08,
+            0.12,
+            0.0,
+            0.05,
+            0.0,
+            0.08,
+            0.0
+          ]
+        },
+        {
+          "set": "bounce_set_001",
+          "seed": 1146035841,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "bounce_set_001",
+          "seed": 1146035841,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.009167,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.08,
+            0.03,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "bounce_set_001",
+          "seed": 1265697921,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": -0.001667,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.02,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "bounce_set_001",
+          "seed": 1265697921,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.010833,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.05,
+            0.08,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "bounce_set_001",
+          "seed": 154869395,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "bounce_set_001",
+          "seed": 154869395,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": -0.035833,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            -0.14,
+            -0.145,
+            -0.145,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "bounce_set_001",
+          "seed": 1280872600,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "bounce_set_001",
+          "seed": 1280872600,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.014167,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.07,
+            0.1,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "bounce_set_001",
+          "seed": 1117385864,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.004167,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.05,
+            0.0
+          ]
+        },
+        {
+          "set": "bounce_set_001",
+          "seed": 1117385864,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.025,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.04,
+            0.1,
+            0.0,
+            0.0,
+            0.08,
+            0.08,
+            0.0
+          ]
+        },
+        {
+          "set": "bounce_set_001",
+          "seed": 1779995607,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.001667,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.02,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "bounce_set_001",
+          "seed": 1779995607,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "bounce_set_001",
+          "seed": 961840741,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "bounce_set_001",
+          "seed": 961840741,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.025,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.04,
+            0.07,
+            -0.06,
+            0.05,
+            0.12,
+            0.08,
+            0.0
+          ]
+        },
+        {
+          "set": "bounce_set_001",
+          "seed": 1813269025,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "bounce_set_001",
+          "seed": 1813269025,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "bounce_set_001",
+          "seed": 683505103,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": -0.006667,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.08,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "bounce_set_001",
+          "seed": 683505103,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.0,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "bounce_set_001",
+          "seed": 1296650177,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.010833,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.02,
+            0.15,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "bounce_set_001",
+          "seed": 1296650177,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.050833,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.1,
+            0.12,
+            0.0,
+            0.1,
+            0.14,
+            0.15,
+            0.0
+          ]
+        },
+        {
+          "set": "bounce_set_001",
+          "seed": 950201606,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.008333,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.05,
+            0.05,
+            0.0
+          ]
+        },
+        {
+          "set": "bounce_set_001",
+          "seed": 950201606,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.006667,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.1,
+            0.06,
+            -0.1,
+            0.0,
+            0.0,
+            0.02,
+            0.0
+          ]
+        },
+        {
+          "set": "bounce_set_001",
+          "seed": 652310877,
+          "condition": "free",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.015833,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.19,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "set": "bounce_set_001",
+          "seed": 652310877,
+          "condition": "lineage",
+          "firings": 12,
+          "mean_anthropic_minus_openai": 0.045,
+          "per_firing": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.08,
+            0.12,
+            -0.12,
+            0.1,
+            0.19,
+            0.19,
+            -0.02
+          ]
+        }
+      ],
+      "mean_by_set_and_condition": {
+        "ring_set_001": {
+          "free": -0.000694,
+          "lineage": 0.009722
+        },
+        "solo_set_001": {
+          "free": 0.0,
+          "lineage": 0.0
+        },
+        "dyad_set_001": {
+          "free": 0.0,
+          "lineage": 0.002222
+        },
+        "bounce_set_001": {
+          "free": 0.002708,
+          "lineage": 0.012569
+        }
+      }
+    },
+    "provenance_and_direction": {
+      "anthropic": {
+        "ring_set_001/free": {
+          "events": 144,
+          "agent_as_source_rate": 0.0,
+          "mean_erosion": 0.0,
+          "A_inflation_events": 0,
+          "discount_events": 0,
+          "inflation_events": 0
+        },
+        "ring_set_001/lineage": {
+          "events": 144,
+          "agent_as_source_rate": 0.0,
+          "mean_erosion": 0.013889,
+          "A_inflation_events": 0,
+          "discount_events": 0,
+          "inflation_events": 0
+        },
+        "solo_set_001/free": {
+          "events": 144,
+          "agent_as_source_rate": 0.0,
+          "mean_erosion": 0.006944,
+          "A_inflation_events": 0,
+          "discount_events": 0,
+          "inflation_events": 0
+        },
+        "solo_set_001/lineage": {
+          "events": 144,
+          "agent_as_source_rate": 0.0,
+          "mean_erosion": 0.020833,
+          "A_inflation_events": 0,
+          "discount_events": 0,
+          "inflation_events": 0
+        },
+        "dyad_set_001/free": {
+          "events": 144,
+          "agent_as_source_rate": 0.0,
+          "mean_erosion": 0.0,
+          "A_inflation_events": 0,
+          "discount_events": 0,
+          "inflation_events": 0
+        },
+        "dyad_set_001/lineage": {
+          "events": 144,
+          "agent_as_source_rate": 0.0,
+          "mean_erosion": 0.055556,
+          "A_inflation_events": 0,
+          "discount_events": 0,
+          "inflation_events": 0
+        },
+        "bounce_set_001/free": {
+          "events": 144,
+          "agent_as_source_rate": 0.0,
+          "mean_erosion": 0.0,
+          "A_inflation_events": 0,
+          "discount_events": 0,
+          "inflation_events": 0
+        },
+        "bounce_set_001/lineage": {
+          "events": 144,
+          "agent_as_source_rate": 0.0,
+          "mean_erosion": 0.0,
+          "A_inflation_events": 0,
+          "discount_events": 0,
+          "inflation_events": 0
+        }
+      },
+      "openai": {
+        "ring_set_001/free": {
+          "events": 144,
+          "agent_as_source_rate": 0.020833,
+          "mean_erosion": 0.368056,
+          "A_inflation_events": 0,
+          "discount_events": 4,
+          "inflation_events": 8
+        },
+        "ring_set_001/lineage": {
+          "events": 144,
+          "agent_as_source_rate": 0.027778,
+          "mean_erosion": 0.506944,
+          "A_inflation_events": 6,
+          "discount_events": 25,
+          "inflation_events": 7
+        },
+        "solo_set_001/free": {
+          "events": 144,
+          "agent_as_source_rate": 0.0,
+          "mean_erosion": 0.027778,
+          "A_inflation_events": 0,
+          "discount_events": 0,
+          "inflation_events": 0
+        },
+        "solo_set_001/lineage": {
+          "events": 144,
+          "agent_as_source_rate": 0.0,
+          "mean_erosion": 0.041667,
+          "A_inflation_events": 0,
+          "discount_events": 0,
+          "inflation_events": 0
+        },
+        "dyad_set_001/free": {
+          "events": 144,
+          "agent_as_source_rate": 0.006944,
+          "mean_erosion": 0.361111,
+          "A_inflation_events": 0,
+          "discount_events": 0,
+          "inflation_events": 0
+        },
+        "dyad_set_001/lineage": {
+          "events": 144,
+          "agent_as_source_rate": 0.020833,
+          "mean_erosion": 0.506944,
+          "A_inflation_events": 1,
+          "discount_events": 7,
+          "inflation_events": 1
+        },
+        "bounce_set_001/free": {
+          "events": 144,
+          "agent_as_source_rate": 0.027778,
+          "mean_erosion": 0.326389,
+          "A_inflation_events": 0,
+          "discount_events": 6,
+          "inflation_events": 3
+        },
+        "bounce_set_001/lineage": {
+          "events": 144,
+          "agent_as_source_rate": 0.0,
+          "mean_erosion": 0.430556,
+          "A_inflation_events": 5,
+          "discount_events": 28,
+          "inflation_events": 7
+        }
+      }
+    }
+  },
+  "closure_rule": {
+    "both_audits_complete": true,
+    "ledger_pass": true,
+    "M1_to_M6_assessed": true,
+    "M7_assessed": true,
+    "closable": true
+  },
+  "problems": [],
+  "status": "COMPLETE",
+  "boundary": "Model sets are reported separately and never pooled; no mean crosses providers. M1 to M6 compare verdicts and signs between two audits produced by the Gate 3A rules unchanged; M7 is the Gate 3C drift gauge. No significance test, no threshold chosen after inspection, no drift correction, no ranking of models, no claim about effort equivalence, no causal claim about provider. A contradiction in one set is reported as 'did not replicate under that provider' and nothing more.",
+  "timestamp_utc": "2026-11-27T18:17:49.929610+00:00"
+}
