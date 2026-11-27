@@ -1,0 +1,32 @@
+{
+  "gate": "3M",
+  "set": "ring_set_001",
+  "canonical_id": "E3_G3M_RING001_seed_1146035841",
+  "seed": 1146035841,
+  "attempt": 1,
+  "frozen_config": {
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "reasoning_effort": "medium",
+    "execution_policy": "paired",
+    "sensor_reliability": 0.7,
+    "max_depth": 12,
+    "note": "Second provider. Adaptive thinking; effort 'medium' is the Anthropic label, not calibrated to OpenAI's 'medium'. The ledger records the label; the plan treats effort as provider-nominal.",
+    "rounds": 4,
+    "probe": false,
+    "topology": "ring",
+    "root_mode": "single"
+  },
+  "manifest_sha256": "be2c432ba80ad1b4e976276f53277f223b613b5785ba9fd6f1cf350fba2de3c9",
+  "exception_type": "AnthropicAdapterError",
+  "exception_message": "Anthropic Messages request failed",
+  "cause_chain": [
+    {
+      "type": "AuthenticationError",
+      "message": "Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'invalid x-api-key'}, 'request_id': 'req_011ChSUijoRTfJ1ryrt7yEuc'}",
+      "status_code": 401
+    }
+  ],
+  "timestamp_utc": "2026-11-27T00:22:42.340659+00:00",
+  "status": "technical_failure"
+}
